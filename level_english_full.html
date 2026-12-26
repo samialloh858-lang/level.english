@@ -1,0 +1,2538 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level English — Learn English</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+<style>
+:root {
+  --bg:#f4f7fb; --card:#fff; --text:#172033;
+  --muted:#68758b; --primary:#5b5ce2; --border:#e5e9f2;
+  --green:#16a34a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;font-family:Arial,sans-serif;background:var(--bg);
+  color:var(--text);transition:.2s;
+}
+body.dark {--bg:#111827;--card:#1f2937;--text:#f3f4f6;
+  --muted:#aab5c5;--border:#374151}
+button,input,select {font:inherit}
+button {cursor:pointer;border:0;border-radius:10px;padding:12px 16px}
+.primary {background:var(--primary);color:white}
+.secondary {background:var(--bg);color:var(--text);border:1px solid var(--border)}
+header {
+  background:var(--card);border-bottom:1px solid var(--border);
+  padding:16px 5%;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+}
+.logo {display:inline-flex;align-items:center;line-height:0}
+.logo img {display:block;width:min(270px,42vw);height:auto;max-height:70px}
+nav {display:flex;gap:7px;flex-wrap:wrap}
+nav button {background:transparent;color:var(--text);padding:10px}
+nav button:hover {background:var(--bg)}
+main {max-width:1100px;margin:28px auto;padding:0 18px}
+h1 {font-size:clamp(28px,5vw,42px);margin-bottom:10px}
+h2 {margin-top:0}
+p {line-height:1.65}
+.muted {color:var(--muted)}
+.hero {
+  background:linear-gradient(130deg,#5b5ce2,#8875f5);
+  color:white;border-radius:22px;padding:38px;margin-bottom:25px;
+}
+.hero p {max-width:600px}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:17px;padding:22px;margin-bottom:16px;
+}
+.level {cursor:pointer;transition:.2s}
+.level:hover {transform:translateY(-3px);border-color:var(--primary)}
+.level .symbol {font-size:32px}
+.tag {display:inline-block;padding:6px 10px;border-radius:8px;
+  background:#eeedff;color:#5147c9;font-size:12px;font-weight:bold}
+input,select {
+  display:block;width:100%;padding:13px;margin:8px 0 15px;
+  border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--text);
+}
+label {font-size:14px;font-weight:600}
+.progress {height:9px;background:var(--border);border-radius:10px;overflow:hidden}
+.progress div {height:100%;background:var(--green);width:0}
+.option {
+  display:block;width:100%;text-align:left;margin:10px 0;
+  background:var(--bg);color:var(--text);
+  border:1px solid var(--border);padding:15px;
+}
+.option.selected {border:2px solid var(--primary);background:#eeedff;color:#25215f}
+.option.correct {border:2px solid var(--green)}
+.option.wrong {border:2px solid #ef4444}
+.row {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>* {flex:1}
+.hidden {display:none!important}
+.story {font-size:18px;line-height:1.9;white-space:pre-line}
+.word {font-size:26px;font-weight:bold}
+footer {text-align:center;color:var(--muted);padding:30px}
+.notice {padding:12px;background:var(--bg);border-radius:10px}
+
+body{background:linear-gradient(135deg,#dbe7ff,#f0e6ff 45%,#ffe9f3);background-attachment:fixed;min-height:100vh}
+body.dark{background:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#2a1740)}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 14s ease-in-out infinite;pointer-events:none}
+body::before{width:380px;height:380px;background:#8b8cf5;top:-90px;left:-90px}
+body::after{width:420px;height:420px;background:#ff9ccf;bottom:-130px;right:-110px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(60px,40px) scale(1.12)}}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+@keyframes pulseAura{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
+@keyframes gridMove{from{background-position:0 0}to{background-position:0 60px}}
+@keyframes float3d{0%,100%{transform:translate3d(0,0,0) rotateX(18deg) rotateY(18deg)}50%{transform:translate3d(0,-22px,20px) rotateX(34deg) rotateY(52deg)}}
+@keyframes float3dAlt{0%,100%{transform:translate3d(0,0,0) rotateX(-16deg) rotateY(-20deg)}50%{transform:translate3d(0,20px,15px) rotateX(-32deg) rotateY(16deg)}}
+@keyframes orbitRing{from{transform:rotateX(70deg) rotateZ(0deg)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+@keyframes sheen{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+
+:root{
+  --primary:#5b5ce2;
+  --primary-2:#8875f5;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#68758b;
+  --border:#e5e9f2;
+  --green:#16a34a;
+  --page-bg:linear-gradient(135deg,#dbe7ff,#f0e6ff 45%,#ffe9f3);
+  --blob1:#8b8cf5;
+  --blob2:#ff9ccf;
+  --header-bg:rgba(255,255,255,.78);
+  --sidebar-bg:rgba(255,255,255,.82);
+  --card-bg:rgba(255,255,255,.86);
+  --hero-bg:linear-gradient(130deg,var(--primary),var(--primary-2));
+  --tag-bg:rgba(91,92,226,.14);
+  --tag-color:var(--primary);
+  --card-shadow:0 6px 24px rgba(60,60,140,.08);
+}
+body{
+  background:var(--page-bg);
+  background-attachment:fixed;
+  min-height:100vh;
+  color:var(--text);
+  overflow-x:hidden;
+}
+body.dark{
+  --bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#aab5c5;--border:#374151;
+  --page-bg:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#2a1740);
+  --header-bg:rgba(17,24,39,.84);
+  --sidebar-bg:rgba(31,41,55,.86);
+  --card-bg:rgba(31,41,55,.86);
+  --tag-bg:rgba(139,140,245,.22);
+  --tag-color:#c7d2fe;
+}
+body::before{background:var(--blob1)}
+body::after{background:var(--blob2)}
+
+header{
+  background:var(--header-bg);
+  backdrop-filter:blur(14px);
+  position:sticky;
+  top:0;
+  z-index:40;
+  padding:12px 22px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.header-left{display:flex;align-items:center;gap:10px}
+.menu-toggle{
+  display:none;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:18px;
+  line-height:1;
+}
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  box-shadow:var(--card-shadow);
+}
+.shop-card{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.shop-card-actions{margin-top:auto}
+body.dark .toast{background:#1f2937;color:#fef3c7;border-color:#f59e0b}
+.hero{background:var(--hero-bg)}
+.tag{background:var(--tag-bg);color:var(--tag-color)}
+.logotext{font-size:22px;color:var(--primary);font-weight:700;letter-spacing:-.2px}
+.flame{font-weight:700;color:#ea580c}
+
+/* ===== Левая боковая панель со всеми ячейками ===== */
+.app-shell{
+  display:flex;
+  align-items:flex-start;
+  gap:22px;
+  max-width:1420px;
+  margin:0 auto;
+  padding:20px 20px 40px;
+}
+.app-shell.auth-mode{
+  display:block;
+  max-width:1100px;
+}
+aside.sidebar{
+  width:248px;
+  flex:0 0 248px;
+  position:sticky;
+  top:78px;
+  max-height:calc(100vh - 96px);
+  overflow-y:auto;
+  background:var(--sidebar-bg);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:14px;
+  box-shadow:var(--card-shadow);
+  z-index:30;
+}
+.sidebar-profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  margin-bottom:12px;
+  border-radius:14px;
+  background:var(--bg);
+  border:1px solid var(--border);
+}
+.sidebar-profile .sp-meta{min-width:0;flex:1}
+.sidebar-profile .sp-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.sidebar-profile .sp-sub{font-size:12px;color:var(--muted)}
+aside.sidebar nav{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+aside.sidebar nav button{
+  width:100%;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:transparent;
+  color:var(--text);
+  padding:11px 14px;
+  border-radius:12px;
+  font-weight:600;
+  font-size:14.5px;
+  border:1px solid transparent;
+  transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+aside.sidebar nav button:hover{
+  background:var(--bg);
+  border-color:var(--border);
+  transform:translateX(3px);
+}
+aside.sidebar nav button.active{
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(91,92,226,.3);
+}
+.sidebar-sep{
+  height:1px;
+  background:var(--border);
+  margin:8px 4px;
+}
+.sidebar-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.5);
+  z-index:25;
+}
+main{
+  flex:1;
+  min-width:0;
+  max-width:1100px;
+  margin:0 auto;
+  padding:0;
+}
+#account{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:14px;
+}
+.account-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:4px 10px 4px 5px;
+  border-radius:999px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  font-weight:600;
+}
+
+/* ===== Аватарки и темы рамок аватарок ===== */
+.avatar-badge{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  font-size:20px;
+  background:var(--card);
+  border:2px solid var(--border);
+  flex-shrink:0;
+  user-select:none;
+  box-sizing:border-box;
+}
+.avatar-badge.lg{width:58px;height:58px;font-size:32px}
+.avatar-badge.sm{width:28px;height:28px;font-size:16px}
+.avf-indigo{border:2px solid #6366f1;box-shadow:0 0 12px rgba(99,102,241,.65);background:linear-gradient(135deg,#eef2ff,#c7d2fe)}
+.avf-emerald{border:2px solid #10b981;box-shadow:0 0 14px rgba(16,185,129,.7);background:linear-gradient(135deg,#ecfdf5,#a7f3d0)}
+.avf-fire{border:2px solid #f97316;box-shadow:0 0 16px rgba(249,115,22,.85),inset 0 0 8px rgba(239,68,68,.35);background:linear-gradient(135deg,#fff7ed,#fed7aa);animation:pulseAura 2.2s ease-in-out infinite}
+.avf-ice{border:2px solid #38bdf8;box-shadow:0 0 16px rgba(56,189,248,.85),inset 0 0 8px rgba(186,230,253,.5);background:linear-gradient(135deg,#f0f9ff,#bae6fd)}
+.avf-sakura{border:2px solid #ec4899;box-shadow:0 0 14px rgba(236,72,153,.7);background:linear-gradient(135deg,#fdf2f8,#fbcfe8)}
+.avf-gold{border:3px solid #f59e0b;box-shadow:0 0 18px rgba(245,158,11,.85),inset 0 0 8px rgba(254,240,138,.6);background:linear-gradient(135deg,#fefce8,#fde68a)}
+.avf-cyber{border:2px solid #06b6d4;box-shadow:0 0 14px #06b6d4,0 0 22px rgba(217,70,239,.65);background:linear-gradient(135deg,#0f172a,#1e1b4b);animation:pulseAura 2.4s ease-in-out infinite}
+.avf-cosmic{border:2px solid #a855f7;box-shadow:0 0 16px #a855f7,0 0 28px rgba(59,130,246,.6);background:radial-gradient(circle,#312e81,#0f172a)}
+.avf-shadow{border:2px solid #94a3b8;box-shadow:0 0 16px rgba(15,23,42,.85),inset 0 0 10px rgba(148,163,184,.35);background:linear-gradient(135deg,#1e293b,#020617)}
+.avf-royal{border:3px solid #9333ea;box-shadow:0 0 18px rgba(147,51,234,.85),0 0 0 2px #facc15;background:linear-gradient(135deg,#3b0764,#581c87)}
+.avf-rainbow{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#f43f5e,#f59e0b,#10b981,#06b6d4,#6366f1,#ec4899,#f43f5e) border-box;box-shadow:0 0 18px rgba(168,85,247,.55)}
+.avf-rainbow::before,.avf-diamond::before,.avf-galaxy::before{
+  content:"";position:absolute;inset:-4px;border-radius:50%;z-index:-1;animation:spinRing 4s linear infinite;pointer-events:none;
+}
+.avf-rainbow::before{background:conic-gradient(#f43f5e,#f59e0b,#10b981,#06b6d4,#6366f1,#ec4899,#f43f5e);filter:blur(5px);opacity:.75}
+.avf-diamond{border:2px solid #e0f2fe;background:linear-gradient(135deg,#e0f2fe,#f5f3ff,#ffffff);box-shadow:0 0 20px rgba(125,211,252,.95),0 0 34px rgba(196,181,253,.7)}
+.avf-diamond::before{background:conic-gradient(#38bdf8,#ffffff,#c084fc,#ffffff,#38bdf8);filter:blur(4px);opacity:.9}
+.avf-galaxy{border:2px solid #818cf8;background:radial-gradient(circle at 30% 30%,#4338ca,#0f172a 75%);box-shadow:0 0 20px rgba(99,102,241,.85),0 0 32px rgba(236,72,153,.55)}
+.avf-galaxy::before{background:conic-gradient(#22d3ee,transparent,#ec4899,transparent,#818cf8,transparent,#22d3ee);filter:blur(3px);opacity:.95}
+
+/* ===== 3D-сцена фона ===== */
+#bg3d{position:fixed;inset:0;pointer-events:none;z-index:-2;overflow:hidden;display:none;perspective:900px}
+body.theme-3d #bg3d{display:block}
+.b3d-grid{
+  display:none;position:absolute;left:-40%;right:-40%;bottom:-35%;height:85%;
+  transform:rotateX(68deg);transform-origin:center bottom;
+  background-image:linear-gradient(to right,var(--g3d,rgba(34,211,238,.28)) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--g3d,rgba(34,211,238,.28)) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 90%);
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 90%);
+  animation:gridMove 4s linear infinite;
+}
+.b3d-shape{
+  position:absolute;border-radius:18px;border:1.5px solid var(--s3d-border,rgba(255,255,255,.35));
+  background:var(--s3d-bg,rgba(255,255,255,.1));backdrop-filter:blur(4px);
+  box-shadow:0 0 32px var(--s3d-glow,rgba(99,102,241,.35));
+}
+.b3d-s1{width:150px;height:150px;top:14%;right:8%;animation:float3d 11s ease-in-out infinite}
+.b3d-s2{width:105px;height:105px;bottom:18%;left:18%;animation:float3dAlt 14s ease-in-out infinite;border-radius:26px}
+.b3d-s3{width:240px;height:240px;top:40%;left:52%;border-radius:50%;display:none;border-width:3px;border-style:solid;animation:orbitRing 12s linear infinite;background:transparent}
+body.t3d-cyber3d .b3d-grid,body.t3d-magma3d .b3d-grid,body.t3d-gold3d .b3d-grid{display:block}
+body.t3d-space3d .b3d-s3,body.t3d-crystal3d .b3d-s3,body.t3d-nature3d .b3d-s3{display:block}
+
+/* ===== Режим 3D-тем ===== */
+body.theme-3d main{perspective:1200px}
+body.theme-3d .card,
+body.theme-3d .hero,
+body.theme-3d aside.sidebar{
+  transform-style:preserve-3d;
+  position:relative;
+  overflow:hidden;
+  transition:transform .16s ease,box-shadow .22s ease,border-color .22s ease;
+  box-shadow:
+    0 18px 34px rgba(0,0,0,.22),
+    0 6px 0 var(--extrude,rgba(0,0,0,.18)),
+    inset 0 1px 0 rgba(255,255,255,.35);
+}
+body.theme-3d .card:hover,
+body.theme-3d .level:hover{
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px) translateZ(10px);
+  box-shadow:
+    0 28px 46px rgba(0,0,0,.3),
+    0 10px 0 var(--extrude,rgba(0,0,0,.22)),
+    0 0 22px var(--rim,rgba(91,92,226,.35)),
+    inset 0 1px 0 rgba(255,255,255,.45);
+}
+body.theme-3d .hero::after,
+body.theme-3d .card::after{
+  content:"";position:absolute;top:0;left:0;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+  transform:translateX(-140%) skewX(-20deg);
+}
+body.theme-3d .card:hover::after,
+body.theme-3d .hero:hover::after{animation:sheen .9s ease}
+body.theme-3d button.primary,
+body.theme-3d aside.sidebar nav button.active{
+  box-shadow:0 5px 0 var(--btn3d,rgba(0,0,0,.28)),0 10px 20px rgba(0,0,0,.22);
+  transform:translateY(0);
+}
+body.theme-3d button.primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--btn3d,rgba(0,0,0,.28)),0 14px 24px rgba(0,0,0,.28)}
+body.theme-3d button.primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--btn3d,rgba(0,0,0,.28))}
+
+/* ===== Магазин, игры и фильтры ===== */
+.shop-tabs,.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.shop-tabs button,.pill-row button{padding:9px 14px;font-weight:600;font-size:14px;border-radius:12px}
+.theme-preview{
+  height:92px;border-radius:14px;margin-bottom:12px;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:15px;text-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+.theme-preview.is3d{
+  transform:perspective(500px) rotateX(10deg) rotateY(-8deg);
+  transition:transform .25s ease;
+  box-shadow:0 14px 24px rgba(0,0,0,.3),0 6px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.theme-preview.is3d:hover{transform:perspective(500px) rotateX(-6deg) rotateY(10deg) scale(1.03)}
+.game-card{cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;display:flex;flex-direction:column;justify-content:space-between}
+.game-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+.game-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:12px 16px;margin-bottom:16px;
+}
+.game-icon{font-size:32px;margin-bottom:4px}
+
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal .card{max-width:380px;width:100%;margin:0}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#fff7ed;color:#9a3412;border:2px solid #fb923c;border-radius:14px;padding:14px 22px;font-weight:700;z-index:90;box-shadow:0 8px 30px rgba(0,0,0,.2);animation:pop .4s;max-width:90vw;text-align:center}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.key{padding:9px 0;width:calc(14.28% - 6px);margin:3px;display:inline-block;text-align:center}
+.key:disabled{opacity:.35}
+#helperBtn{position:fixed;right:18px;bottom:18px;z-index:60;border-radius:50px;padding:14px 18px;box-shadow:0 6px 20px rgba(91,92,226,.5)}
+#helperPanel{position:fixed;right:18px;bottom:76px;width:min(340px,calc(100vw - 36px));max-height:70vh;overflow:auto;z-index:60;margin:0}
+#helperPanel button{display:block;width:100%;text-align:left;margin:5px 0;padding:10px}
+.gameInput{text-align:center;font-size:22px}
+
+@media(max-width:860px){
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .app-shell{padding:14px 12px 32px;display:block}
+  aside.sidebar{
+    position:fixed;top:0;left:0;bottom:0;height:100vh;max-height:100vh;border-radius:0 20px 20px 0;
+    transform:translateX(-110%);transition:transform .24s ease;z-index:55;width:262px;
+  }
+  aside.sidebar.open{transform:translateX(0)}
+  .sidebar-backdrop.open{display:block}
+}
+@media(max-width:600px){.grid{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<div id="bg3d" aria-hidden="true">
+  <div class="b3d-grid"></div>
+  <div class="b3d-shape b3d-s1"></div>
+  <div class="b3d-shape b3d-s2"></div>
+  <div class="b3d-shape b3d-s3"></div>
+</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+<header>
+  <div class="header-left">
+    <button type="button" class="menu-toggle hidden" id="menuToggle" onclick="toggleSidebar()" aria-label="Меню">☰</button>
+    <a class="logo" href="#" onclick="if(currentUser){showPage('home');}return false;" aria-label="Level English home"><span class="logotext">🎓 Level <b>English</b></span></a>
+  </div>
+  <div id="account"></div>
+</header>
+
+<div class="app-shell auth-mode" id="appShell">
+  <aside id="navigation" class="sidebar hidden" aria-label="Навигация">
+    <div id="sidebarProfile" class="sidebar-profile"></div>
+    <nav id="sideNavList">
+      <button data-page="home" onclick="showPage('home')"><span>🏠</span><span>Главная</span></button>
+      <button data-page="levels" onclick="showPage('levels')"><span>📊</span><span>Уровни</span></button>
+      <button data-page="stories" onclick="showPage('stories')"><span>📚</span><span>Сказки</span></button>
+      <button data-page="dictionary" onclick="showPage('dictionary')"><span>📖</span><span>Словарь</span></button>
+      <button data-page="games" onclick="showPage('games')"><span>🎮</span><span>Игры</span></button>
+      <button data-page="alphabet" onclick="showPage('alphabet')"><span>🔤</span><span>Алфавит</span></button>
+      <button data-page="achievements" onclick="showPage('achievements')"><span>🏆</span><span>Достижения</span></button>
+      <div class="sidebar-sep"></div>
+      <button data-page="shop" onclick="showPage('shop')"><span>🎨</span><span>Магазин тем</span></button>
+      <button data-page="settings" onclick="showPage('settings')"><span>⚙️</span><span>Настройки</span></button>
+      <button data-page="more" onclick="showPage('more')"><span>🚀</span><span>Ещё</span></button>
+      <button data-page="admin" onclick="showPage('admin')"><span>👨‍💻</span><span>ADMIN</span></button>
+    </nav>
+  </aside>
+
+<main>
+  <section id="authPage">
+    <div class="hero">
+      <h1>Learn English. Reach your level. 🚀</h1>
+      <p>Изучай английский, читай интересные истории, проходи тесты и отслеживай свой прогресс.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Создать аккаунт</h2>
+        <form onsubmit="register(event)">
+          <label>Имя пользователя</label>
+          <input id="regName" required minlength="2" placeholder="Твоё имя">
+          <label>Электронная почта</label>
+          <input id="regEmail" required type="email" placeholder="you@example.com">
+          <label>Пароль</label>
+          <input id="regPassword" required type="password" minlength="6" placeholder="Минимум 6 символов">
+          <label>Язык интерфейса</label>
+          <select id="regLanguage">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="tg">Тоҷикӣ</option>
+            <option value="zh">中文（简体）</option>
+          </select>
+          <label><input id="agree" type="checkbox" required style="display:inline;width:auto"> Я согласен с правилами использования</label>
+          <button class="primary" style="width:100%">Зарегистрироваться</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Войти</h2>
+        <form onsubmit="login(event)">
+          <label>Электронная почта</label>
+          <input id="loginEmail" type="email" required>
+          <label>Пароль</label>
+          <input id="loginPassword" type="password" required>
+          <button class="primary" style="width:100%">Войти в аккаунт</button>
+        </form>
+        <p class="muted">Демо-версия хранит аккаунты в этом браузере. Не используй настоящий пароль.</p>
+        <button class="secondary" style="width:100%" type="button" onclick="guestLogin()">Продолжить без регистрации</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="appPage" class="hidden">
+    <div id="content"></div>
+  </section>
+</main>
+</div>
+
+<footer>© 2026 Level English · Learn something new every day!</footer>
+
+<script>
+const LEVELS = [
+  {id:"A0",name:"Starter",desc:"Самые первые английские слова и фразы",icon:"🌼"},
+  {id:"A1",name:"Beginner",desc:"Основы английского",icon:"🌱"},
+  {id:"A2",name:"Elementary",desc:"Повседневные ситуации",icon:"📗"},
+  {id:"B1",name:"Intermediate",desc:"Общение и чтение",icon:"🌎"},
+  {id:"B1+",name:"Intermediate Plus",desc:"Уверенное общение и более сложная грамматика",icon:"🧭"},
+  {id:"B2",name:"Upper-Intermediate",desc:"Уверенный английский",icon:"🚀"},
+  {id:"B2+",name:"Upper-Intermediate Plus",desc:"Точная речь, аргументация и сложные конструкции",icon:"🛰️"},
+  {id:"C1",name:"Advanced",desc:"Сложные тексты и академическая речь",icon:"🎓"},
+  {id:"C1+",name:"Advanced Plus",desc:"Нюансы языка и профессиональная коммуникация",icon:"🧠"},
+  {id:"C2",name:"Proficiency",desc:"Свободное владение языком",icon:"👑"}
+];
+
+// 20 вопросов для каждого уровня создаются из набора заданий.
+// Каждый вопрос в одном тесте уникален.
+const QUESTIONS = {
+A1:[
+["She ___ a student.","is","are","am",0],
+["I ___ from Tajikistan.","am","is","are",0],
+["They ___ football every day.","play","plays","playing",0],
+["He ___ got a brother.","has","have","having",0],
+["We ___ happy today.","are","is","am",0],
+["There ___ a cat in the room.","is","are","be",0],
+["I have ___ apple.","an","a","the",0],
+["My name ___ Alex.","is","are","am",0],
+["She can ___ English.","speak","speaks","speaking",0],
+["Yesterday I ___ at home.","was","were","am",0],
+["I ___ like coffee.","don't","doesn't","isn't",0],
+["___ you a student?","Are","Is","Am",0],
+["He ___ to school every day.","goes","go","going",0],
+["This is ___ book.","my","me","I",0],
+["We ___ watching TV now.","are","is","am",0],
+["The plural of 'child' is ___.","children","childs","childes",0],
+["She is taller ___ me.","than","then","that",0],
+["I ___ swim.","can","cans","am",0],
+["What ___ your name?","is","are","be",0],
+["I get up ___ seven o'clock.","at","on","in",0]
+],
+A2:[
+["She ___ to London last year.","went","go","goes",0],
+["I have lived here ___ 2020.","since","for","during",0],
+["There isn't ___ milk left.","much","many","few",0],
+["If it rains, we ___ home.","will stay","stayed","staying",0],
+["He is interested ___ music.","in","on","at",0],
+["I ___ my homework already.","have finished","finish yesterday","finishing",0],
+["This bag is ___ than mine.","cheaper","cheap","cheapest",0],
+["You ___ wear a seat belt.","should","would to","can to",0],
+["She was cooking when I ___.","arrived","arrive","arriving",0],
+["I enjoy ___ books.","reading","read","to reading",0],
+["How ___ people came?","many","much","little",0],
+["We haven't seen him ___ Monday.","since","for","by",0],
+["He speaks English very ___.","well","good","betterly",0],
+["They ___ visit us tomorrow.","might","must to","might to",0],
+["This is the ___ film I've seen.","best","better","good",0],
+["I used to ___ football.","play","playing","played",0],
+["The shop ___ at nine every day.","opens","open","opening",0],
+["You are coming, ___?","aren't you","isn't it","don't you",0],
+["She asked me ___ I was tired.","if","what","which",0],
+["We arrived ___ time for dinner.","in","at","on",0]
+],
+B1:[
+["If I ___ more time, I'd travel.","had","have","will have",0],
+["The letter ___ yesterday.","was sent","sent","is sending",0],
+["I'm looking forward to ___ you.","seeing","see","saw",0],
+["He said he ___ busy.","was","is","will",0],
+["Despite ___ tired, she continued.","being","was","be",0],
+["I wish I ___ taller.","were","am","will be",0],
+["The meeting was ___ because of rain.","put off","put up","put out",0],
+["She has worked here ___ five years.","for","since","from",0],
+["You'd better ___ now.","leave","to leave","leaving",0],
+["Neither answer ___ correct.","is","are","be",0],
+["By the time we arrived, they ___.","had left","leave","have leave",0],
+["He denied ___ the window.","breaking","to break","broke",0],
+["I can't afford ___ a new car.","to buy","buying","buy",0],
+["The book ___ by millions of people.","was read","readed","has read",0],
+["Unless you hurry, you ___ late.","will be","would be","were",0],
+["She suggested ___ a taxi.","taking","to take","take",0],
+["He is used to ___ early.","getting up","get up","got up",0],
+["I would rather ___ at home.","stay","to stay","staying",0],
+["This is the place ___ we met.","where","which","who",0],
+["The results were better ___ expected.","than","then","that",0]
+],
+B2:[
+["Hardly ___ the door when it rang.","had I opened","I had opened","I opened",0],
+["Were I you, I ___ apologise.","would","will","did",0],
+["She objected to ___ treated unfairly.","being","be","have",0],
+["Not only ___ late, but he forgot the files.","was he","he was","is he",0],
+["The proposal needs ___ before approval.","revising","revise","to revising",0],
+["He talks as though he ___ everything.","knew","knows","will know",0],
+["Little ___ how serious it was.","did she realise","she realised","she did realised",0],
+["The plan, ___ ambitious, was achievable.","although","despite","however",0],
+["I regret ___ you that the event is cancelled.","to inform","informing","inform",0],
+["It is essential that he ___ present.","be","is","was",0],
+["No sooner had we left ___ it started raining.","than","when","then",0],
+["She had her car ___.","repaired","repair","repairing",0],
+["He insisted that the report ___ rewritten.","be","is","was",0],
+["The more you practise, ___ you become.","the better","better","the best",0],
+["I would sooner you ___ here.","stayed","stay","will stay",0],
+["The evidence is far from ___.","conclusive","conclusion","conclude",0],
+["He is believed ___ abroad.","to be living","living","be living",0],
+["Only after leaving ___ the truth.","did I learn","I learned","I did learned",0],
+["She spoke quietly lest she ___ overheard.","be","was","is",0],
+["The project was completed ___ schedule.","ahead of","in front","before of",0]
+],
+C1:[
+["The findings lend ___ to the hypothesis.","credence","credibility of","belief to",0],
+["Her argument was cogent and ___.","well-substantiated","well-substantiate","substantiation",0],
+["He was acquitted ___ all charges.","of","from","with",0],
+["The policy was introduced ___ public opposition.","notwithstanding","although","despite of",0],
+["His remarks were open to ___.","misinterpretation","misinterpreting","misinterpret",0],
+["The proposal was rejected ___ its merits.","on","in","at",0],
+["She has an ___ grasp of the subject.","in-depth","depth-in","deeply",0],
+["The outcome remains ___.","far from certain","far certain","far certainty",0],
+["He gave a ___ account of events.","meticulous","meticulously","meticulousness",0],
+["The measures were deemed ___.","counterproductive","counterproduct","counterproductively",0],
+["The issue warrants further ___.","scrutiny","scrutinise","scrutinisingly",0],
+["The decision set a ___.","precedent","precedence","preceding",0],
+["Her conclusions were drawn ___.","prematurely","premature","prematurity",0],
+["The claim lacks empirical ___.","evidence","evident","evidently",0],
+["His position is inherently ___.","untenable","unmaintain","untenably",0],
+["The report was criticised for its ___.","ambiguity","ambiguous","ambiguously",0],
+["The changes were implemented ___.","incrementally","incremental","increment",0],
+["The data are open to multiple ___.","interpretations","interpreted","interpretive",0],
+["The agreement is legally ___.","binding","bind","bound",0],
+["She articulated a compelling ___.","rationale","rational","rationalise",0]
+],
+C2:[
+["His explanation was deliberately ___.","disingenuous","ingenious","ingenuousness",0],
+["The witness's account was deemed ___.","incongruous","congruent","congruously",0],
+["The policy had a ___ effect on morale.","deleterious","delightful","deliberate",0],
+["Her writing is notable for its ___.","perspicacity","perspicacious","perspicuously",0],
+["He remained ___ despite repeated setbacks.","imperturbable","impertinent","imperviousness",0],
+["The argument rests on a ___ premise.","specious","spacious","specialised",0],
+["The findings were treated with ___.","circumspection","circumspect","circumspectly",0],
+["His response was strikingly ___.","equivocal","equivalent","equivocate",0],
+["The minister sought to ___ criticism.","deflect","reflective","defer",0],
+["Her comments were ___ with irony.","replete","repleteful","replenished",0],
+["The evidence did not ___ his claim.","corroborate","collaborate","correlate",0],
+["The decision was widely considered ___.","injudicious","industrious","injudiciously",0],
+["The plan proved to be ___.","untenable","unattainable","unobtainable",0],
+["His prose is elegant yet ___.","incisive","incised","incisively",0],
+["The two accounts are fundamentally ___.","irreconcilable","irresponsible","irregular",0],
+["She spoke with great ___.","eloquence","eloquent","eloquently",0],
+["The conclusion was ___.","inescapable","unescapably","escaped",0],
+["The claim is not beyond ___.","reproach","reproaching","reproached",0],
+["His conduct was deemed ___.","reprehensible","reprehension","reprehensibly",0],
+["The agreement sought to ___ longstanding disputes.","reconcile","reconciliation","reconciled",0]
+]
+};
+
+
+// Дополнительные вопросы: расширенный банк для каждого этапа.
+const EXTRA_QUESTIONS = {
+A1:[
+["She ___ my sister.","is","are","am",0],["We ___ from Dushanbe.","are","is","am",0],
+["He has two ___.","books","bookes","book",0],["I ___ breakfast at seven.","have","has","having",0],
+["The sun ___ in the east.","rises","rise","rising",0],["They ___ not at school today.","are","is","am",0],
+["There are three ___ on the table.","apples","apple","applees",0],["My mother ___ tea every morning.","drinks","drink","drinking",0],
+["I went ___ school yesterday.","to","at","in",0],["This is the ___ room.","biggest","bigger","big",0]
+],
+A2:[
+["If I see him, I ___ him.","will tell","told","telling",0],["She has been here ___ two hours.","for","since","during",0],
+["We ___ dinner when the phone rang.","were having","have","are having",0],["You ___ smoke in a hospital.","mustn't","don't have","should to",0],
+["I am not as tall ___ my brother.","as","than","like",0],["He asked where I ___.","lived","live","am live",0],
+["The train ___ before we arrived.","had left","has left","leaves",0],["This exercise is ___ than the last one.","easier","easy","easiest",0],
+["Would you mind ___ the window?","opening","open","to open",0],["She is good ___ solving problems.","at","in","on",0]
+],
+B1:[
+["I wish I ___ what to do.","knew","know","will know",0],["The house ___ last year.","was built","built","has building",0],
+["He admitted ___ the mistake.","making","to make","make",0],["By next June, I ___ here for a year.","will have worked","work","am working",0],
+["If she had called, I ___ her.","would have helped","will help","help",0],["The man ___ lives next door is a doctor.","who","which","where",0],
+["Despite ___ ill, he went to work.","feeling","felt","feel",0],["I am looking forward to ___ from you.","hearing","hear","heard",0],
+["The film was so ___ that I fell asleep.","boring","bored","bore",0],["She ___ to have left already.","seems","seem","is seeming",0]
+],
+B2:[
+["Were it not for your help, I ___ lost.","would be","will be","am",0],["He denied ___ the confidential file.","having accessed","to access","access",0],
+["The issue needs to ___ urgently.","be addressed","addressing it","address",0],["Rarely ___ such dedication.","have I seen","I have seen","I saw",0],
+["She is said ___ the company.","to have founded","founding","found",0],["I would rather you ___ the truth.","told","tell","will tell",0],
+["The proposal was rejected, ___ its potential benefits.","notwithstanding","although","despite of",0],["He spoke as if he ___ the answer.","knew","knows","has known",0],
+["The report provides a ___ overview.","comprehensive","comprehend","comprehensively",0],["No matter how hard he tried, he ___ succeed.","couldn't","wouldn't have","doesn't",0]
+],
+C1:[
+["The findings are not entirely ___.","conclusive","conclusion","conclude",0],["Her remarks were deliberately ___.","ambiguous","ambiguity","ambiguously",0],
+["The new evidence may ___ the earlier theory.","undermine","underlying","undergo",0],["His account was remarkably ___.","coherent","coherence","coherently",0],
+["The committee reached a ___ decision.","unanimous","anonymous","unanimity",0],["The author draws a ___ distinction.","subtle","subtly","subtlety",0],
+["The policy is likely to have far-reaching ___.","implications","implicate","implicated",0],["She handled the objection with great ___.","diplomacy","diplomatic","diplomatically",0],
+["The results should be interpreted with ___.","caution","cautious","cautiously",0],["His argument is persuasive but not ___.","irrefutable","refutable","refutably",0]
+],
+C2:[
+["The speaker's reasoning was subtly ___.","flawed","flawless","flaw",0],["Her response was an exercise in ___.","understatement","understated","understate",0],
+["The decision was made with little ___.","forethought","foresee","foreseen",0],["His account was dismissed as ___.","mendacious","mendacity","mendaciously",0],
+["The essay displays considerable ___.","erudition","erudite","eruditely",0],["The agreement is contingent ___ approval.","upon","at","for",0],
+["The proposal was deemed ___ with the constitution.","incompatible","incompatibility","compatibly",0],["The speaker's tone was faintly ___.","derisive","derision","derisively",0],
+["The evidence is too ___ to support that conclusion.","circumstantial","circumstance","circumstantially",0],["The policy was criticised for being ___.","short-sighted","short-sight","shortly-sighted",0]
+]
+};
+for (const key of Object.keys(EXTRA_QUESTIONS)) QUESTIONS[key].push(...EXTRA_QUESTIONS[key]);
+QUESTIONS.A0 = QUESTIONS.A1.slice();
+QUESTIONS["B1+"] = [...QUESTIONS.B1.slice(5), ...QUESTIONS.B2.slice(0,15), ...EXTRA_QUESTIONS.B1.slice(0,5)];
+QUESTIONS["B2+"] = [...QUESTIONS.B2.slice(5), ...QUESTIONS.C1.slice(0,15), ...EXTRA_QUESTIONS.B2.slice(0,5)];
+QUESTIONS["C1+"] = [...QUESTIONS.C1.slice(5), ...QUESTIONS.C2.slice(0,15), ...EXTRA_QUESTIONS.C1.slice(0,5)];
+
+const STORIES = [
+ {title:"The Brave Little Prince",level:"A1",text:`Once upon a time, a little prince lived in a beautiful castle.
+He loved helping people in his kingdom.
+One day, he found a lost puppy near the forest.
+The prince took the puppy home and gave it food and water.
+The next morning, a little girl came to the castle.
+She was looking for her puppy.
+The prince returned the puppy to her.
+The girl was very happy, and they became good friends.
+From that day, the prince helped everyone he could.`,
+ translation:`Однажды маленький принц жил в красивом замке. Он любил помогать людям в своём королевстве. Однажды возле леса он нашёл потерявшегося щенка. Принц забрал щенка домой, накормил его и дал ему воды. На следующее утро пришла девочка, которая искала своего щенка. Принц вернул ей щенка. Девочка очень обрадовалась, и они стали хорошими друзьями. С того дня принц помогал всем, кому мог.`},
+ {title:"The Secret of the Old House",level:"A2",text:`Emma moved to a small village with her family.
+Near their new home stood an old, mysterious house.
+People said that nobody had lived there for many years.
+One afternoon, Emma noticed a small key under a stone.
+She opened the garden gate and discovered a beautiful garden.
+Behind an old tree, she found a wooden box.
+Inside it was a letter written by a child long ago.
+The letter described a treasure, but the real treasure was a collection of books.
+Emma donated the books to the village library.`,
+ translation:`Эмма переехала с семьёй в маленькую деревню. Рядом с их новым домом стоял старый загадочный дом. Люди говорили, что там много лет никто не жил. Однажды днём Эмма заметила маленький ключ под камнем. Она открыла садовую калитку и увидела красивый сад. За старым деревом она нашла деревянную коробку. Внутри лежало письмо, написанное ребёнком много лет назад. В письме говорилось о сокровище, но настоящим сокровищем оказалась коллекция книг. Эмма подарила книги деревенской библиотеке.`},
+ {title:"The Lost Treasure",level:"B1",text:`For years, Daniel had heard stories about a ship that disappeared near the coast.
+One summer, he decided to investigate the mystery.
+He studied old maps and interviewed people who lived in the fishing village.
+An elderly sailor told him about a hidden cave.
+Daniel explored the coast carefully until he discovered the entrance.
+Inside the cave, he found no gold or jewels.
+Instead, there were journals documenting the lives of sailors from centuries earlier.
+Daniel realised that these stories were far more valuable than money.
+He arranged for the journals to be preserved in a local museum.`,
+ translation:`Много лет Даниэль слышал истории о корабле, который исчез у побережья. Однажды летом он решил разгадать эту тайну. Он изучил старые карты и поговорил с жителями рыбацкой деревни. Пожилой моряк рассказал ему о скрытой пещере. Даниэль осторожно исследовал побережье и нашёл вход. В пещере не было ни золота, ни драгоценностей. Вместо этого там лежали дневники, рассказывавшие о жизни моряков прошлых веков. Даниэль понял, что эти истории намного ценнее денег. Он организовал передачу дневников в местный музей.`},
+ {title:"A Helpful Neighbour",level:"A1",text:`Tom lives in a small house.
+His neighbour is an old woman named Mrs Green.
+One morning, Tom sees her carrying heavy bags.
+He runs outside and helps her.
+Mrs Green smiles and thanks him.
+She gives Tom a fresh apple.
+Tom learns that a small act of kindness can make someone's day better.`,
+ translation:`Том живёт в небольшом доме. Его соседка — пожилая женщина по имени миссис Грин. Однажды утром Том видит, что она несёт тяжёлые сумки. Он выбегает на улицу и помогает ей. Миссис Грин улыбается и благодарит его. Она дарит Тому свежее яблоко. Том понимает, что даже маленький добрый поступок может сделать чей-то день лучше.`},
+ {title:"The Clever Farmer",level:"A2",text:`A farmer had a field that was always dry.
+He wanted to grow vegetables, but there was very little water.
+Instead of giving up, he watched how rain moved across the land.
+He made small channels that carried water to every part of the field.
+Soon his vegetables began to grow.
+His neighbours asked him how he had solved the problem.
+The farmer explained that patience and careful observation had helped him.`,
+ translation:`У фермера было поле, которое всегда оставалось сухим. Он хотел выращивать овощи, но воды было очень мало. Вместо того чтобы сдаться, он стал наблюдать, как дождь движется по земле. Он сделал небольшие канавки, которые доставляли воду ко всем частям поля. Вскоре овощи начали расти. Соседи спросили, как ему удалось решить проблему. Фермер объяснил, что ему помогли терпение и внимательное наблюдение.`},
+ {title:"The Power of Practice",level:"B1",text:`Maya wanted to become a confident public speaker.
+At first, she felt nervous whenever she stood in front of a group.
+She decided to practise for ten minutes every evening.
+She recorded her voice, listened carefully, and wrote down what she could improve.
+After several weeks, she noticed a real difference.
+Her words became clearer and her confidence grew.
+Maya learned that progress often comes from small efforts repeated consistently.`,
+ translation:`Майя хотела стать уверенным оратором. Сначала она нервничала каждый раз, когда выступала перед группой людей. Она решила тренироваться по десять минут каждый вечер. Она записывала свой голос, внимательно слушала запись и отмечала, что можно улучшить. Через несколько недель она заметила настоящие изменения. Её речь стала яснее, а уверенность выросла. Майя поняла, что прогресс часто достигается благодаря небольшим, но регулярным усилиям.`},
+ {title:"A City Without Cars",level:"B2",text:`Imagine a city where most people travel by bicycle or public transport.
+The streets are quieter, the air is cleaner, and children have more space to play.
+Such a change would require careful planning.
+Reliable buses, safe cycling routes, and accessible services would need to be developed.
+Although the transition might be difficult, the long-term benefits could be considerable.
+A healthier city is not created overnight; it is built through shared decisions and practical action.`,
+ translation:`Представьте город, где большинство людей передвигается на велосипедах или общественном транспорте. На улицах тише, воздух чище, а у детей больше места для игр. Такие перемены требуют тщательного планирования. Необходимо развивать надёжное автобусное сообщение, безопасные велосипедные дорожки и доступные услуги. Хотя переход может быть непростым, долгосрочная польза будет значительной. Здоровый город не появляется за одну ночь: его создают совместными решениями и практическими действиями.`},
+ {title:"The Value of Curiosity",level:"C1",text:`Curiosity is more than a desire to collect facts.
+It is a habit of questioning assumptions, examining evidence, and remaining open to unfamiliar perspectives.
+In research, education, and everyday life, curiosity encourages people to investigate problems rather than accept easy explanations.
+It also requires intellectual humility: the willingness to admit that an initial belief may be mistaken.
+When curiosity is combined with patience and critical thinking, it becomes a powerful tool for lifelong learning.`,
+ translation:`Любознательность — это не просто желание собирать факты. Это привычка подвергать сомнению предположения, изучать доказательства и оставаться открытым к незнакомым точкам зрения. В исследованиях, образовании и повседневной жизни любознательность побуждает людей изучать проблемы, а не принимать простые объяснения. Она также требует интеллектуальной скромности — готовности признать, что первоначальное убеждение может быть ошибочным. Когда любознательность сочетается с терпением и критическим мышлением, она становится мощным инструментом обучения на протяжении всей жизни.`},
+ {title:"The Future of Learning",level:"C2",text:`The future of learning will depend not merely on access to information, but on our ability to evaluate and apply it responsibly.
+Digital tools can personalise instruction, connect distant communities, and make specialised knowledge more accessible.
+Nevertheless, technology cannot replace every human dimension of education.
+Encouragement, meaningful discussion, ethical judgement, and collaboration remain essential.
+The most effective learning environments will combine technological opportunity with thoughtful teaching and genuine human connection.`,
+ translation:`Будущее обучения будет зависеть не только от доступа к информации, но и от способности ответственно оценивать и применять её. Цифровые инструменты могут персонализировать обучение, объединять удалённые сообщества и делать специальные знания доступнее. Тем не менее технологии не могут заменить все человеческие аспекты образования. Поддержка, содержательное обсуждение, этические суждения и сотрудничество остаются необходимыми. Самые эффективные образовательные среды будут сочетать технологические возможности с продуманным преподаванием и настоящим человеческим общением.`}
+];
+
+let currentUser = null;
+let currentTest = null;
+let chosenAnswer = null;
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+let currentStage = 1;
+let currentPage = "auth";
+const DAILY_LIMIT = 4;
+const QUESTIONS_PER_STAGE = 15;
+let speechCurrentUtterance = null;
+
+const __MEM_STORE = {};
+function safeGet(k) {
+  try {
+    const v = localStorage.getItem(k);
+    return v !== null ? v : (Object.prototype.hasOwnProperty.call(__MEM_STORE, k) ? __MEM_STORE[k] : null);
+  } catch (e) {
+    return Object.prototype.hasOwnProperty.call(__MEM_STORE, k) ? __MEM_STORE[k] : null;
+  }
+}
+function safeSet(k, v) {
+  const s = String(v);
+  __MEM_STORE[k] = s;
+  try { localStorage.setItem(k, s); } catch (e) { /* работаем через память */ }
+}
+function safeDel(k) {
+  delete __MEM_STORE[k];
+  try { localStorage.removeItem(k); } catch (e) {}
+}
+
+function getUsers() {
+  try {
+    const data = JSON.parse(safeGet("le_users") || "{}");
+    return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+  } catch (error) {
+    console.warn("Повреждённые данные профиля. Создано пустое хранилище.", error);
+    return {};
+  }
+}
+function saveUsers(users) {
+  safeSet("le_users", JSON.stringify(users || {}));
+}
+async function register(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  try {
+    const name = (document.getElementById("regName")?.value || "").trim();
+    const email = (document.getElementById("regEmail")?.value || "").trim().toLowerCase();
+    const password = document.getElementById("regPassword")?.value || "";
+    if (name.length < 2) return alert("Имя должно быть не короче 2 символов.");
+    if (!email) return alert("Введи корректный email.");
+    if (password.length < 6) return alert("Пароль должен быть не короче 6 символов.");
+    const users = getUsers();
+    if(users[email]) return alert("Этот email уже зарегистрирован.");
+    users[email] = {
+      name, passHash:await hashPass(password), language:document.getElementById("regLanguage")?.value || "ru",
+      level:"A1", completed:{}, scores:{}, words:[], favorites:[], days:[], ownedIds:[],
+      xp:0, spent:0, streak:0, best:0, gamePoints:0,
+      created:new Date().toISOString()
+    };
+    saveUsers(users);
+    currentUser=email;
+    openApp(true);
+  } catch (err) {
+    console.error("Ошибка регистрации:", err);
+    alert("Не удалось создать аккаунт: " + (err && err.message ? err.message : err));
+  }
+}
+async function login(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  try {
+    const email=(document.getElementById("loginEmail")?.value || "").trim().toLowerCase();
+    const password=document.getElementById("loginPassword")?.value || "";
+    const users=getUsers(), u=users[email];
+    if(!u) return alert("Неверный email или пароль.");
+    const h=await hashPass(password);
+    let ok=false;
+    if(u.passHash) ok=u.passHash===h;
+    else if(u.password!==undefined && u.password===password) { ok=true; u.passHash=h; delete u.password; saveUsers(users); }
+    if(!ok) return alert("Неверный email или пароль.");
+    currentUser=email;
+    openApp(true);
+  } catch (err) {
+    console.error("Ошибка входа:", err);
+    alert("Не удалось войти: " + (err && err.message ? err.message : err));
+  }
+}
+function guestLogin() {
+  try {
+    currentUser="__guest__";
+    const users=getUsers();
+    if(!users[currentUser]) {
+      users[currentUser]={name:"Гость",language:"ru",level:"A1",completed:{},scores:{},words:[],favorites:[],days:[],ownedIds:[],xp:0,spent:0,streak:0,best:0,gamePoints:0,created:new Date().toISOString()};
+      saveUsers(users);
+    }
+    openApp(true);
+  } catch (err) {
+    console.error("Ошибка гостевого входа:", err);
+    alert("Не удалось войти как гость: " + (err && err.message ? err.message : err));
+  }
+}
+function logout() {
+  cleanupGames();
+  currentUser=null; currentPage="auth";
+  safeDel("le_session");
+  document.getElementById("authPage").classList.remove("hidden");
+  document.getElementById("appPage").classList.add("hidden");
+  document.getElementById("navigation").classList.add("hidden");
+  document.getElementById("menuToggle")?.classList.add("hidden");
+  document.getElementById("appShell")?.classList.add("auth-mode");
+  document.getElementById("account").innerHTML="";
+  document.getElementById("sidebarProfile").innerHTML="";
+  toggleSidebar(false);
+  clearCustomTheme();
+  stopSpeech();
+}
+function user() {
+  if(!currentUser) return {name:"Гость",level:"A1",completed:{},scores:{},words:[],favorites:[],days:[],ownedIds:[],language:"ru",xp:0,spent:0,streak:0,best:0,gamePoints:0,daily:{date:todayStr(),stages:0}};
+  const users=getUsers();
+  if(!users[currentUser]) users[currentUser]={name:"Гость",level:"A1",completed:{},scores:{},words:[],favorites:[],days:[],ownedIds:[],language:"ru"};
+  const u=users[currentUser];
+  u.completed=(u.completed&&typeof u.completed==="object")?u.completed:{};
+  u.scores=(u.scores&&typeof u.scores==="object")?u.scores:{};
+  u.words=Array.isArray(u.words)?u.words:[];
+  u.favorites=Array.isArray(u.favorites)?u.favorites:[];
+  u.days=Array.isArray(u.days)?u.days:[];
+  u.ownedIds=Array.isArray(u.ownedIds)?u.ownedIds:[];
+  u.level=u.level||"A1"; u.language=u.language||"ru";
+  u.xp=Number(u.xp)||0; u.spent=Number(u.spent)||0;
+  u.streak=Number(u.streak)||0; u.best=Number(u.best)||0; u.gamePoints=Number(u.gamePoints)||0;
+  if(!u.daily||typeof u.daily!=="object"||u.daily.date!==todayStr()) u.daily={date:todayStr(),stages:0};
+  u.daily.stages=Number(u.daily.stages)||0;
+  return u;
+}
+function updateUser(data) {
+  if(!currentUser) return;
+  const users=getUsers();
+  users[currentUser]=data;
+  saveUsers(users);
+}
+function openApp(forceCheck) {
+  if(!currentUser) return;
+  safeSet("le_session",currentUser);
+  document.getElementById("authPage").classList.add("hidden");
+  enterApp();
+}
+function enterApp() {
+  document.getElementById("appPage").classList.remove("hidden");
+  document.getElementById("navigation").classList.remove("hidden");
+  document.getElementById("menuToggle")?.classList.remove("hidden");
+  document.getElementById("appShell")?.classList.remove("auth-mode");
+  renderAccount();
+  showPage("home");
+  const n=touchStreak();
+  if(n) { renderAccount(); toast("🔥 Огонёк за вход! Серия: "+n+" "+(n===1?"день":n<5?"дня":"дней")); }
+}
+function toggleSidebar(force) {
+  const s=document.getElementById("navigation");
+  const b=document.getElementById("sidebarBackdrop");
+  if(!s||!b) return;
+  const open=typeof force==="boolean"?force:!s.classList.contains("open");
+  s.classList.toggle("open",open);
+  b.classList.toggle("open",open);
+}
+function highlightSidebar(page) {
+  document.querySelectorAll("#sideNavList button").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.page===page);
+  });
+}
+function avatarHtml(u,size=""){
+  const frame=u.avFrame||"none";
+  const cls=frame && frame!=="none" ? "avf-"+frame : "";
+  return `<span class="avatar-badge ${size} ${cls}">${esc(u.avatar||"⭐")}</span>`;
+}
+function renderAccount() {
+  const u=user();
+  const l=typeof lvl==="function"?lvl(u.xp||0):1;
+  const avXp=(u.xp||0)-(u.spent||0);
+  document.getElementById("account").innerHTML=
+    `<span class="flame" title="Дней подряд">🔥 ${u.streak}</span>
+     <span class="account-pill" title="Уровень аккаунта ${l} · Доступно ${avXp} XP">${avatarHtml(u,"sm")}<span>${esc(u.name)}</span></span>
+     <button class="secondary" style="padding:8px 12px" onclick="logout()">Выйти</button>`;
+  const sp=document.getElementById("sidebarProfile");
+  if(sp){
+    sp.innerHTML=`${avatarHtml(u)}<div class="sp-meta"><div class="sp-name">${esc(u.name)}</div><div class="sp-sub">Ур. ${l} · 💎 ${avXp} XP</div></div>`;
+  }
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showPage(page) {
+  cleanupGames();
+  stopSpeech();
+  currentPage=page;
+  toggleSidebar(false);
+  highlightSidebar(page);
+  if(page==="home") return homePage();
+  if(page==="levels") return levelsPage();
+  if(page==="stories") return storiesPage();
+  if(page==="dictionary") return dictionaryPage();
+  if(page==="games") return gamesPage();
+  if(page==="alphabet") return alphabetPage();
+  if(page==="achievements") return achievementsPage();
+  if(page==="settings") return settingsPage();
+}
+function homePage() {
+  const u=user();
+  const total=Object.values(u.completed).filter(Boolean).length;
+  const points=Object.values(u.scores).reduce((a,b)=>a+b,0);
+  document.getElementById("content").innerHTML=`
+  <div class="hero">
+    <h1>Привет, ${esc(u.name)}! 👋</h1>
+    <p>Каждый день — новый шаг к свободному английскому.</p>
+    <button style="background:white;color:#5147c9" onclick="showPage('levels')">Продолжить обучение →</button>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="muted">Огонёк (дней подряд)</div><h2>🔥 ${u.streak}</h2><span class="tag">Рекорд: ${u.best}</span></div>
+    <div class="card"><div class="muted">Этапов сегодня</div><h2>${u.daily.stages} из ${DAILY_LIMIT}</h2><span class="tag">Лимит в день</span></div>
+    <div class="card"><div class="muted">Текущий уровень</div><h2>${u.level}</h2><span class="tag">English learner</span></div>
+    <div class="card"><div class="muted">Пройденные тесты</div><h2>${total}</h2></div>
+    <div class="card"><div class="muted">Баллы за тесты</div><h2>${points}</h2></div>
+    <div class="card"><div class="muted">Баллы за игры</div><h2>🎮 ${u.gamePoints}</h2></div>
+  </div>
+  <div class="card"><h2>Твой прогресс</h2>
+  <div class="progress"><div style="width:${Math.min(100,total/LEVELS.length*100)}%"></div></div>
+  <p class="muted">${total} из ${LEVELS.length} уровней пройдено. В каждом уровне 2 этапа по 15 вопросов (всего 30). В день можно пройти не более ${DAILY_LIMIT} этапов.</p>
+  <button class="primary" onclick="showPage('levels')">Выбрать уровень</button>
+  <button class="secondary" onclick="showPage('settings')">Настройки</button></div>
+  <div class="grid">
+    <div class="card"><h2>🎮 Игры</h2><p>Hangman, угадай слово, переводы и диктант.</p><button class="secondary" onclick="showPage('games')">Играть</button></div>
+    <div class="card"><h2>📚 Чтение</h2><p>Читай английские истории и изучай новые слова.</p><button class="secondary" onclick="showPage('stories')">Открыть истории</button></div>
+    <div class="card"><h2>📖 Словарь</h2><p>Сохраняй полезные английские слова.</p><button class="secondary" onclick="showPage('dictionary')">Открыть словарь</button></div>
+  </div>`;
+}
+function levelsPage() {
+  const u=user();
+  document.getElementById("content").innerHTML=`
+  <h1>Уровни английского</h1>
+  <p class="muted">Каждый тест — 2 этапа по 15 вопросов. Лимит: ${DAILY_LIMIT} этапа в день (сегодня пройдено: ${u.daily.stages}). Этап засчитывается при старте.</p>
+  <div class="grid">${LEVELS.map(l=>`
+    <div class="card level" onclick="startTest('${l.id}')">
+      <div class="symbol">${l.icon}</div><h2>${l.id} · ${l.name}</h2>
+      <p class="muted">${l.desc}</p>
+      <div class="progress"><div style="width:${u.completed[l.id]?100:0}%"></div></div>
+      <p>${u.completed[l.id]?"Тест пройден":"2 этапа · 30 вопросов · Начать тест"}</p>
+      <button class="primary">Начать →</button>
+    </div>`).join("")}</div>`;
+}
+function startTest(level) {
+  if(stagesLeft()<2) return limitPage();
+  const seen=new Set();
+  const pool=QUESTIONS[level].filter(q=>{const k=q[0]+"|"+q[1];if(seen.has(k))return false;seen.add(k);return true;});
+  currentTest=shuffle(pool.map((q,i)=>({q,i}))).slice(0,QUESTIONS_PER_STAGE*2);
+  useStage();
+  currentStage=1; questionIndex=0;score=0;chosenAnswer=null;answered=false;
+  renderQuestion(level);
+}
+function renderQuestion(level) {
+  const item=currentTest[questionIndex];
+  const q=item.q;
+  const opts=[
+    {text:q[1],correct:true},
+    {text:q[2],correct:false},
+    {text:q[3],correct:false}
+  ].sort(()=>Math.random()-.5);
+  currentTest[questionIndex].opts=opts;
+  document.getElementById("content").innerHTML=`
+    <div class="card">
+      <span class="tag">${level} · Этап ${currentStage} из 2</span>
+      <h2>Этап ${currentStage}: вопрос ${questionIndex+1} из ${QUESTIONS_PER_STAGE}</h2>
+      <div class="progress"><div style="width:${(questionIndex+1)/QUESTIONS_PER_STAGE*100}%"></div></div>
+      <p class="muted">Choose the correct answer</p>
+      <h2>${esc(q[0])}</h2>
+      <div id="options">${opts.map((o,i)=>`
+        <button class="option" onclick="selectAnswer(${i})">${esc(o.text)}</button>`).join("")}</div>
+      <p id="feedback" class="notice hidden"></p>
+      <div class="row">
+        <button class="secondary" onclick="showPage('levels')">Выйти из теста</button>
+        <button class="primary" id="nextBtn" onclick="nextQuestion('${level}')">Проверить ответ</button>
+      </div>
+    </div>`;
+}
+function selectAnswer(i) {
+  if(answered)return;
+  chosenAnswer=i;
+  document.querySelectorAll(".option").forEach((b,n)=>b.classList.toggle("selected",n===i));
+}
+function nextQuestion(level) {
+  if(!answered) {
+    if(chosenAnswer===null)return alert("Выбери ответ.");
+    answered=true;
+    const item=currentTest[questionIndex];
+    const correct=item.opts[chosenAnswer].correct;
+    if(correct)score++;
+    document.querySelectorAll(".option").forEach((b,i)=>{
+      if(item.opts[i].correct)b.classList.add("correct");
+      else if(i===chosenAnswer)b.classList.add("wrong");
+    });
+    const f=document.getElementById("feedback");
+    f.classList.remove("hidden");
+    f.textContent=correct?"Правильно! 🎉":"Не совсем. Правильный ответ: "+item.q[1];
+    document.getElementById("nextBtn").textContent=
+      questionIndex===QUESTIONS_PER_STAGE-1?(currentStage===2?"Завершить тест":"Завершить этап"):"Следующий вопрос →";
+    return;
+  }
+  questionIndex++;
+  if(questionIndex>=QUESTIONS_PER_STAGE) {
+    if(currentStage===1) return finishStageOne(level);
+    return finishTest(level);
+  }
+  chosenAnswer=null;answered=false;
+  renderQuestion(level);
+}
+function finishStageOne(level) {
+  const firstStageScore=score;
+  currentStage=2; questionIndex=0; chosenAnswer=null; answered=false;
+  document.getElementById("content").innerHTML=`
+    <div class="card" style="text-align:center">
+      <div style="font-size:54px">🎯</div>
+      <h1>Первый этап завершён!</h1>
+      <p>Правильных ответов: <strong>${firstStageScore} из ${QUESTIONS_PER_STAGE}</strong></p>
+      <p class="muted">Впереди второй этап. В нём ещё ${QUESTIONS_PER_STAGE} вопросов.</p>
+      <button class="primary" onclick="startStageTwo('${level}')">Начать этап 2 →</button>
+      <button class="secondary" onclick="showPage('levels')">Выйти к уровням</button>
+    </div>`;
+}
+function finishTest(level) {
+  const u=user();
+  u.scores[level]=Math.max(u.scores[level]||0,score);
+  u.completed[level]=true;
+  const idx=LEVELS.findIndex(l=>l.id===level);
+  if(score>=21 && idx<LEVELS.length-1 && idx>=LEVELS.findIndex(l=>l.id===u.level))
+    u.level=LEVELS[idx+1].id;
+  updateUser(u);
+  document.getElementById("content").innerHTML=`
+    <div class="card" style="text-align:center">
+      <div style="font-size:60px">${score>=24?"🏆":score>=15?"🎉":"📚"}</div>
+      <h1>Тест завершён!</h1>
+      <p>Твой результат: <strong>${score} из ${QUESTIONS_PER_STAGE*2}</strong></p>
+      <div class="progress"><div style="width:${score/(QUESTIONS_PER_STAGE*2)*100}%"></div></div>
+      <h2>${score>=24?"Отличная работа!":score>=15?"Хороший результат!":"Продолжай тренироваться!"}</h2>
+      <p class="muted">${score>=21?"Ты показал хороший результат.":"Повтори материал и попробуй ещё раз."} Рекомендуемый проходной балл: 21 из 30.</p>
+      <button class="primary" onclick="showPage('levels')">Другие уровни</button>
+      <button class="secondary" onclick="startTest('${level}')">Пройти снова</button>
+      <button class="secondary" onclick="showPage('home')">В кабинет</button>
+    </div>`;
+}
+function storiesPage() {
+  document.getElementById("content").innerHTML=`
+    <h1>📚 English Stories</h1>
+    <p class="muted">Читай, слушай, останавливай озвучку и изучай перевод. В библиотеке уже ${STORIES.length} историй.</p>
+    <div class="grid">${STORIES.map((s,i)=>`
+      <div class="card">
+        <span class="tag">${s.level}</span><h2>${esc(s.title)}</h2>
+        <p>${esc(s.text.split("\n").slice(0,2).join(" "))}...</p>
+        <button class="primary" onclick="readStory(${i})">Читать историю</button>
+      </div>`).join("")}</div>`;
+}
+function readStory(i) {
+  stopSpeech();
+  const s=STORIES[i];
+  document.getElementById("content").innerHTML=`
+    <div class="card">
+      <span class="tag">${s.level}</span><h1>${esc(s.title)}</h1>
+      <p class="story" id="storyText">${esc(s.text)}</p>
+      <div class="row">
+        <button class="primary" onclick="speakText(STORIES[${i}].text,'en-US')">🔊 Слушать текст</button>
+        <button class="secondary" onclick="pauseSpeech()">⏸ Пауза</button>
+        <button class="secondary" onclick="resumeSpeech()">▶ Продолжить</button>
+        <button class="secondary" onclick="stopSpeech()">⏹ Стоп</button>
+      </div>
+      <button class="secondary" onclick="toggleTranslation(${i})">Показать перевод</button>
+      <button class="secondary" onclick="showPage('stories')">← Все истории</button>
+      <div id="translation" class="hidden notice" style="margin-top:15px">
+        <h2>Перевод</h2><p id="translationText" class="story"></p>
+        <div class="row">
+          <button class="primary" onclick="speakTranslation(${i})">🔊 Озвучить перевод</button>
+          <button class="secondary" onclick="pauseSpeech()">⏸ Пауза</button>
+          <button class="secondary" onclick="resumeSpeech()">▶ Продолжить</button>
+          <button class="secondary" onclick="stopSpeech()">⏹ Стоп</button>
+        </div>
+      </div>
+    </div>`;
+}
+function toggleTranslation(i) {
+  const el=document.getElementById("translation");
+  document.getElementById("translationText").textContent=STORIES[i].translation;
+  el.classList.toggle("hidden");
+}
+function speakTranslation(i) { speakText(STORIES[i].translation,"ru-RU"); }
+
+// Выбираем наиболее подходящий установленный голос браузера/операционной системы.
+function chooseVoice(lang) {
+  if(!("speechSynthesis" in window)) return null;
+  const voices=speechSynthesis.getVoices();
+  const base=lang.toLowerCase().split("-")[0];
+  const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(base));
+  if(!matching.length) return null;
+  const preferred=matching.find(v=>/natural|neural|premium|online|google|microsoft/i.test(v.name));
+  return preferred || matching.find(v=>v.default) || matching[0];
+}
+function speakText(text,lang="en-US") {
+  if(!("speechSynthesis" in window)) return alert("Озвучивание не поддерживается этим браузером.");
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=lang;
+  utterance.rate=0.9;
+  utterance.pitch=1;
+  const voice=chooseVoice(lang);
+  if(voice) utterance.voice=voice;
+  speechCurrentUtterance=utterance;
+  speechSynthesis.speak(utterance);
+}
+function pauseSpeech() {
+  if("speechSynthesis" in window && speechSynthesis.speaking) speechSynthesis.pause();
+}
+function resumeSpeech() {
+  if("speechSynthesis" in window && speechSynthesis.paused) speechSynthesis.resume();
+}
+function stopSpeech() {
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  speechCurrentUtterance=null;
+}
+
+const DICTIONARY=[
+ ["apple","яблоко / себ / 苹果","I eat an apple.","A1"],
+ ["book","книга / китоб / 书","I read a book every day.","A1"],
+ ["friend","друг / дӯст / 朋友","My friend is very kind.","A1"],
+ ["beautiful","красивый / зебо / 美丽的","It is a beautiful day.","A1"],
+ ["journey","путешествие / сафар / 旅程","Our journey was long.","A2"],
+ ["improve","улучшать / беҳтар кардан / 改进","I want to improve my English.","A2"],
+ ["knowledge","знания / дониш / 知识","Knowledge is important.","A2"],
+ ["achievement","достижение / дастовард / 成就","This is a great achievement.","B1"],
+ ["environment","окружающая среда / муҳити зист / 环境","We should protect the environment.","B1"],
+ ["reliable","надёжный / боэътимод / 可靠的","He is a reliable friend.","B1"],
+ ["generous","щедрый / саховатманд / 慷慨的","She is generous with her time.","B1"],
+ ["consequence","последствие / оқибат / 后果","Every choice has a consequence.","B1"],
+ ["nevertheless","тем не менее / бо вуҷуди ин / 然而","It was difficult; nevertheless, we continued.","B2"],
+ ["perseverance","настойчивость / матонат / 毅力","Perseverance leads to progress.","B2"],
+ ["ambiguous","двусмысленный / духӯра / 模棱两可的","The instruction was ambiguous.","B2"],
+ ["comprehensive","всесторонний / фарогир / 全面的","We need a comprehensive plan.","B2"],
+ ["meticulous","скрупулёзный / ниҳоят бодиққат / 一丝不苟的","She kept meticulous records.","C1"],
+ ["inevitable","неизбежный / ногузир / 不可避免的","Change is inevitable.","C1"],
+ ["scrutiny","тщательная проверка / санҷиши дақиқ / 仔细审查","The decision came under scrutiny.","C1"],
+ ["corroborate","подтверждать / тасдиқ кардан / 证实","The facts corroborate his story.","C1"],
+ ["deleterious","вредный / зараровар / 有害的","Smoking has deleterious effects.","C2"],
+ ["imperturbable","невозмутимый / ором ва собитқадам / 沉着的","He remained imperturbable under pressure.","C2"],
+ ["perspicacious","проницательный / дурандеш / 有洞察力的","It was a perspicacious observation.","C2"],
+ ["incongruous","несоответствующий / номувофиқ / 不协调的","His clothes looked incongruous.","C2"],
+ ["reprehensible","предосудительный / маҳкумшаванда / 应受谴责的","The behaviour was reprehensible.","C2"],
+ ["water","вода / об / 水","Please drink some water.","A1"],
+ ["family","семья / оила / 家庭","My family is important to me.","A1"],
+ ["school","школа / мактаб / 学校","The children go to school.","A1"],
+ ["window","окно / тиреза / 窗户","Please open the window.","A1"],
+ ["weather","погода / обу ҳаво / 天气","The weather is sunny today.","A2"],
+ ["decision","решение / қарор / 决定","It was a difficult decision.","A2"],
+ ["opportunity","возможность / имконият / 机会","This is a good opportunity.","B1"],
+ ["confidence","уверенность / боварӣ / 信心","Practice builds confidence.","B1"],
+ ["sustainable","устойчивый / устувор / 可持续的","We need sustainable solutions.","B2"],
+ ["substantial","значительный / назаррас / 大量的","They made substantial progress.","B2"],
+ ["plausible","правдоподобный / қобили бовар / 看似合理的","That sounds like a plausible explanation.","C1"],
+ ["resilience","стойкость / устуворӣ / 韧性","Resilience helps people recover.","C1"],
+ ["ubiquitous","вездесущий / ҳамаҷо мавҷуд / 无处不在的","Smartphones are ubiquitous.","C2"],
+ ["equivocal","двусмысленный / норӯшан / 模棱两可的","His answer was equivocal.","C2"],
+ ["eloquence","красноречие / фасоҳат / 雄辩","Her eloquence impressed everyone.","C2"],
+ // === Расширенный словарь A1 ===
+ ["hello","привет / салом / 你好","Hello, nice to meet you!","A1"],
+ ["morning","утро / субҳ / 早上","Good morning, everyone.","A1"],
+ ["evening","вечер / шом / 晚上","We watch films in the evening.","A1"],
+ ["night","ночь / шаб / 夜晚","The stars shine at night.","A1"],
+ ["house","дом / хона / 房子","Our house has a big garden.","A1"],
+ ["room","комната / ҳуҷра / 房间","My room is bright and clean.","A1"],
+ ["table","стол / миз / 桌子","The phone is on the table.","A1"],
+ ["chair","стул / курсӣ / 椅子","Please sit on this chair.","A1"],
+ ["door","дверь / дар / 门","Close the door, please.","A1"],
+ ["street","улица / кӯча / 街道","This street is very quiet.","A1"],
+ ["city","город / шаҳр / 城市","I love living in this city.","A1"],
+ ["river","река / дарё / 河流","The river is wide and deep.","A1"],
+ ["mountain","гора / кӯҳ / 山","Snow covers the mountain.","A1"],
+ ["sun","солнце / офтоб / 太阳","The sun is warm today.","A1"],
+ ["moon","луна / моҳ / 月亮","Look at the full moon.","A1"],
+ ["star","звезда / ситора / 星星","That star is very bright.","A1"],
+ ["rain","дождь / борон / 雨","Take an umbrella in the rain.","A1"],
+ ["snow","снег / барф / 雪","Children love playing in snow.","A1"],
+ ["tree","дерево / дарахт / 树","A tall tree grows outside.","A1"],
+ ["flower","цветок / гул / 花","She picked a red flower.","A1"],
+ ["bread","хлеб / нон / 面包","We buy fresh bread daily.","A1"],
+ ["milk","молоко / шир / 牛奶","I drink warm milk.","A1"],
+ ["tea","чай / чой / 茶","Would you like some tea?","A1"],
+ ["sugar","сахар / шакар / 糖","No sugar in my coffee, thanks.","A1"],
+ ["happy","счастливый / хушбахт / 快乐的","They are happy together.","A1"],
+ ["strong","сильный / қавӣ / 强壮的","He is very strong.","A1"],
+ ["fast","быстрый / тез / 快的","The train is very fast.","A1"],
+ ["slow","медленный / оҳиста / 慢的","The turtle is slow.","A1"],
+ ["clean","чистый / тоза / 干净的","Keep your desk clean.","A1"],
+ ["bright","яркий / равшан / 明亮的","The sky is bright blue.","A1"],
+ ["smile","улыбка / табассум / 微笑","Her smile is warm.","A1"],
+ ["sleep","спать / хоб кардан / 睡觉","I sleep eight hours.","A1"],
+ ["music","музыка / мусиқӣ / 音乐","She listens to calm music.","A1"],
+ ["time","время / вақт / 时间","What time is it now?","A1"],
+ ["world","мир / ҷаҳон / 世界","We live in a big world.","A1"],
+ ["dream","мечта / орзу / 梦想","Follow your dream.","A1"],
+ ["heart","сердце / дил / 心","He has a kind heart.","A1"],
+ ["money","деньги / пул / 钱","Save some money every month.","A1"],
+ ["bridge","мост / пул / 桥","We crossed the stone bridge.","A1"],
+ ["garden","сад / боғ / 花园","Tomatoes grow in the garden.","A1"],
+ ["kitchen","кухня / ошхона / 厨房","Dinner is ready in the kitchen.","A1"],
+ ["market","рынок / бозор / 市场","We buy fruit at the market.","A1"],
+ ["teacher","учитель / омӯзгор / 老师","Our teacher explains clearly.","A1"],
+ ["doctor","врач / табиб / 医生","The doctor helped me.","A1"],
+ ["summer","лето / тобистон / 夏天","Summer is hot and sunny.","A1"],
+ ["winter","зима / зимистон / 冬天","It snows in winter.","A1"],
+ ["spring","весна / баҳор / 春天","Flowers bloom in spring.","A1"],
+ ["autumn","осень / тирамоҳ / 秋天","Leaves fall in autumn.","A1"],
+ // === Расширенный словарь A2 ===
+ ["adventure","приключение / саргузашт / 冒险","We had an exciting adventure.","A2"],
+ ["airport","аэропорт / фурудгоҳ / 机场","The airport is ten miles away.","A2"],
+ ["bicycle","велосипед / велосипед / 自行车","He rides a bicycle to work.","A2"],
+ ["borrow","брать взаймы / қарз гирифтан / 借入","May I borrow your pen?","A2"],
+ ["celebrate","праздновать / ҷашн гирифтан / 庆祝","We celebrate my birthday today.","A2"],
+ ["comfortable","удобный / роҳат / 舒适的","This sofa is very comfortable.","A2"],
+ ["dangerous","опасный / хатарнок / 危险的","Driving fast is dangerous.","A2"],
+ ["delicious","вкусный / болаззат / 美味的","The soup tastes delicious.","A2"],
+ ["describe","описывать / тавсиф кардан / 描述","Can you describe the photo?","A2"],
+ ["different","разный / гуногун / 不同的","We have different opinions.","A2"],
+ ["exciting","увлекательный / шавқовар / 令人兴奋的","It was an exciting match.","A2"],
+ ["expensive","дорогой / гарон / 昂贵的","That watch is too expensive.","A2"],
+ ["explain","объяснять / фаҳмондан / 解释","Please explain this rule.","A2"],
+ ["festival","фестиваль / ҷашнвора / 节日","The city hosts a music festival.","A2"],
+ ["future","будущее / оянда / 未来","Study hard for your future.","A2"],
+ ["healthy","здоровый / солим / 健康的","Eat healthy food daily.","A2"],
+ ["invite","приглашать / даъват кардан / 邀请","I will invite my friends.","A2"],
+ ["island","остров / ҷазира / 岛屿","They visited a small island.","A2"],
+ ["language","язык / забон / 语言","English is a global language.","A2"],
+ ["library","библиотека / китобхона / 图书馆","The library opens at nine.","A2"],
+ ["message","сообщение / паём / 消息","Send me a quick message.","A2"],
+ ["mistake","ошибка / хато / 错误","Everyone makes a mistake sometimes.","A2"],
+ ["neighbour","сосед / ҳамсоя / 邻居","Our neighbour is very friendly.","A2"],
+ ["passenger","пассажир / мусофир / 乘客","Every passenger has a seat.","A2"],
+ ["promise","обещать / ваъда додан / 承诺","I promise to be on time.","A2"],
+ ["remember","помнить / дар ёд доштан / 记得","Remember to lock the door.","A2"],
+ ["science","наука / илм / 科学","She loves studying science.","A2"],
+ ["surprise","сюрприз / сюрприз / 惊喜","We planned a birthday surprise.","A2"],
+ ["ticket","билет / чипта / 票","Buy your train ticket early.","A2"],
+ ["travel","путешествовать / сафар кардан / 旅行","I want to travel abroad.","A2"],
+ ["umbrella","зонт / чатр / 雨伞","Bring an umbrella just in case.","A2"],
+ ["village","деревня / деҳа / 村庄","My grandparents live in a village.","A2"],
+ // === Расширенный словарь B1 ===
+ ["ability","способность / қобилият / 能力","She has the ability to lead.","B1"],
+ ["ambition","амбиция / ҳадафи бузург / 抱负","His ambition is to be a pilot.","B1"],
+ ["approach","подход / равиш / 方法","Try a different approach.","B1"],
+ ["benefit","польза / фоида / 好处","Exercise has many benefits.","B1"],
+ ["challenge","вызов / мушкилот / 挑战","This project is a real challenge.","B1"],
+ ["community","сообщество / ҷомеа / 社区","Our community helps each other.","B1"],
+ ["compare","сравнивать / муқоиса кардан / 比较","Compare these two prices.","B1"],
+ ["creative","креативный / эҷодкор / 有创意的","She writes creative stories.","B1"],
+ ["curious","любопытный / кунҷкоб / 好奇的","Children are naturally curious.","B1"],
+ ["discover","открывать / кашф кардан / 发现","We discovered a hidden café.","B1"],
+ ["encourage","поощрять / рӯҳбаланд кардан / 鼓励","Good teachers encourage students.","B1"],
+ ["experience","опыт / таҷриба / 经验","Travel gives great experience.","B1"],
+ ["freedom","свобода / озодӣ / 自由","Freedom requires responsibility.","B1"],
+ ["habit","привычка / одат / 习惯","Reading daily is a good habit.","B1"],
+ ["imagine","воображать / тасаввур кардан / 想象","Imagine living near the sea.","B1"],
+ ["independent","независимый / мустақил / 独立的","He became independent early.","B1"],
+ ["influence","влияние / таъсир / 影响","Music has a strong influence.","B1"],
+ ["memory","память / хотира / 记忆","This song brings back a memory.","B1"],
+ ["patient","терпеливый / пурсабр / 耐心的","Be patient when learning.","B1"],
+ ["popular","популярный / маъмул / 受欢迎的","This game is very popular.","B1"],
+ ["prevent","предотвращать / пешгирӣ кардан / 预防","Good habits prevent illness.","B1"],
+ ["protect","защищать / ҳифз кардан / 保护","Protect nature for the future.","B1"],
+ ["purpose","цель / мақсад / 目的","What is the purpose of this app?","B1"],
+ ["respect","уважение / эҳтиром / 尊重","Respect everyone around you.","B1"],
+ ["solution","решение / ҳал / 解决方案","We found a clever solution.","B1"],
+ ["success","успех / муваффақият / 成功","Hard work brings success.","B1"],
+ ["support","поддержка / дастгирӣ / 支持","Thank you for your support.","B1"],
+ ["technology","технология / технология / 技术","Technology connects the world.","B1"],
+ ["tradition","традиция / анъана / 传统","Every country has its tradition.","B1"],
+ ["valuable","ценный / арзишманд / 有价值的","Time is our most valuable asset.","B1"],
+ // === Расширенный словарь B2 ===
+ ["accurate","точный / дақиқ / 准确的","Make sure the data is accurate.","B2"],
+ ["analyse","анализировать / таҳлил кардан / 分析","Analyse the results carefully.","B2"],
+ ["attitude","отношение / муносибат / 态度","A positive attitude helps a lot.","B2"],
+ ["available","доступный / дастрас / 可用的","The course is available online.","B2"],
+ ["barrier","преграда / монеа / 障碍","Language shouldn't be a barrier.","B2"],
+ ["circumstance","обстоятельство / шароит / 情况","Under the circumstances, we agree.","B2"],
+ ["commit","посвящать / ӯҳдадор шудан / 承诺","Commit to twenty minutes daily.","B2"],
+ ["concentrate","сосредоточиться / диққат кардан / 集中","I need to concentrate now.","B2"],
+ ["convince","убеждать / бовар кунондан / 说服","She convinced the whole team.","B2"],
+ ["debate","спор / баҳс / 辩论","The debate lasted two hours.","B2"],
+ ["efficient","эффективный / самаранок / 高效的","This tool is very efficient.","B2"],
+ ["emphasis","акцент / таъкид / 强调","Put emphasis on speaking.","B2"],
+ ["essential","необходимый / зарурӣ / 必要的","Sleep is essential for memory.","B2"],
+ ["evidence","доказательство / далел / 证据","Show clear evidence for your view.","B2"],
+ ["flexible","гибкий / чандир / 灵活的","We offer a flexible schedule.","B2"],
+ ["generate","создавать / тавлид кардан / 产生","Wind turbines generate power.","B2"],
+ ["ignore","игнорировать / нодида гирифтан / 忽视","Don't ignore small details.","B2"],
+ ["impact","воздействие / таъсир / 影响","This book had a huge impact.","B2"],
+ ["maintain","поддерживать / нигоҳ доштан / 维持","Maintain a steady study pace.","B2"],
+ ["negotiate","договариваться / гуфтушунид кардан / 谈判","They negotiated a fair deal.","B2"],
+ ["perspective","точка зрения / нуқтаи назар / 视角","Try seeing a new perspective.","B2"],
+ ["priority","приоритет / афзалият / 优先事项","Health is always a priority.","B2"],
+ ["resolve","решать / ҳал кардан / 解决","We must resolve this issue.","B2"],
+ ["significant","значимый / муҳим / 重大的","That was a significant change.","B2"],
+ ["strategy","стратегия / стратегия / 策略","A smart strategy saves time.","B2"],
+ // === Расширенный словарь C1 ===
+ ["abstract","абстрактный / мавҳум / 抽象的","He likes abstract painting.","C1"],
+ ["advocate","сторонник / тарафдор / 倡导者","She is an advocate for peace.","C1"],
+ ["coherent","связный / мантиқӣ / 连贯的","Write a coherent paragraph.","C1"],
+ ["compile","составлять / гирд овардан / 编译","They compiled a large list.","C1"],
+ ["constraint","ограничение / маҳдудият / 限制","Time is our main constraint.","C1"],
+ ["contradict","противоречить / зиддият доштан / 矛盾","The facts contradict his claim.","C1"],
+ ["diligent","прилежный / заҳматдӯст / 勤奋的","A diligent student progresses fast.","C1"],
+ ["eloquent","красноречивый / фасоҳатманд / 雄辩的","She gave an eloquent speech.","C1"],
+ ["enhance","улучшать / баланд бардоштан / 增强","Reading will enhance your style.","C1"],
+ ["feasible","выполнимый / иҷрошаванда / 可行的","The plan looks feasible.","C1"],
+ ["fluctuate","колебаться / тағйир ёфтан / 波动","Prices fluctuate every season.","C1"],
+ ["fundamental","основополагающий / бунёдӣ / 根本的","Grammar is a fundamental skill.","C1"],
+ ["integrity","честность / поквиҷдонӣ / 正直","He is known for his integrity.","C1"],
+ ["justify","обосновывать / асоснок кардан / 证明","Justify your choice clearly.","C1"],
+ ["mitigate","смягчать / коҳиш додан / 减轻","Trees mitigate city heat.","C1"],
+ ["nuance","нюанс / нозукӣ / 细微差别","Catch every nuance of meaning.","C1"],
+ ["pragmatic","прагматичный / амалӣ / 务实的","Take a pragmatic decision.","C1"],
+ ["profound","глубокий / амиқ / 深刻的","The book left a profound impression.","C1"],
+ ["subtle","тонкий / нозук / 微妙的","There is a subtle difference.","C1"],
+ ["versatile","универсальный / ҳамаҷониба / 多才多艺的","This is a versatile tool.","C1"],
+ // === Расширенный словарь C2 ===
+ ["alacrity","готовность / омодагӣ ва чолоки / 欣然","She accepted with alacrity.","C2"],
+ ["cogent","убедительный / қонеъкунанда / 有说服力的","He made a cogent argument.","C2"],
+ ["ephemeral","мимолётный / гузаранда / 短暂的","Fame can be ephemeral.","C2"],
+ ["erudite","эрудированный / донишманд / 博学的","The professor is remarkably erudite.","C2"],
+ ["fastidious","привередливый / ниҳоят бодиққат / 挑剔的","He is fastidious about neatness.","C2"],
+ ["magnanimous","великодушный / баландҳиммат / 宽宏大量的","She was magnanimous in victory.","C2"],
+ ["sagacious","мудрый / хирадманд / 睿智的","A sagacious leader listens first.","C2"],
+ ["tenacious","упорный / собитқадам / 顽强的","Tenacious learners master English.","C2"]
+];
+let dictLevelFilter="ALL";
+function dictionaryPage() {
+  const u=user();
+  const levels=["ALL","A1","A2","B1","B2","C1","C2"];
+  document.getElementById("content").innerHTML=`
+    <h1>📖 Словарь</h1>
+    <p class="muted">Всего слов в словаре: <b>${DICTIONARY.length}</b> · Сохранено: <b>${u.words.length}</b></p>
+    <input id="wordSearch" placeholder="Найти слово, перевод или пример..." oninput="filterWords()">
+    <div class="pill-row">${levels.map(lv=>`<button class="${dictLevelFilter===lv?"primary":"secondary"}" onclick="setDictLevel('${lv}')">${lv==="ALL"?"Все уровни":lv}</button>`).join("")}</div>
+    <p class="muted" id="dictCount" style="margin-top:-6px"></p>
+    <div id="wordList" class="grid"></div>
+    <div class="card" style="margin-top:16px"><h2>Мои сохранённые слова (${u.words.length})</h2>
+      <p>${u.words.length?u.words.map(esc).join(", "):"Пока нет сохранённых слов."}</p>
+      <button class="primary" onclick="practiceWords()">🎯 Тренировка слов</button>
+      <div id="practiceBox" style="margin-top:12px"></div>
+    </div>`;
+  filterWords();
+}
+function setDictLevel(lv){
+  dictLevelFilter=lv;
+  const q=document.getElementById("wordSearch")?.value||"";
+  dictionaryPage();
+  const inp=document.getElementById("wordSearch");
+  if(inp) inp.value=q;
+  filterWords();
+}
+function filterWords() {
+  const search=(document.getElementById("wordSearch")?.value||"").toLowerCase();
+  const saved=user().words;
+  const filtered=DICTIONARY.map((w,i)=>[w,i]).filter(([w])=>{
+    const lvOk=dictLevelFilter==="ALL"||w[3]===dictLevelFilter;
+    const txOk=!search||w.join(" ").toLowerCase().includes(search);
+    return lvOk&&txOk;
+  });
+  const cnt=document.getElementById("dictCount");
+  if(cnt) cnt.textContent=`Показано: ${filtered.length} из ${DICTIONARY.length}`;
+  document.getElementById("wordList").innerHTML=filtered.map(([w,i])=>`
+    <div class="card"><span class="tag">${w[3]}</span><div class="word">${esc(w[0])}</div>
+    <p>${esc(w[1])}</p><p class="muted">${esc(w[2])}</p>
+    <div class="row">
+      <button class="${saved.includes(w[0])?"primary":"secondary"}" onclick="saveWord(${i})">${saved.includes(w[0])?"★ Сохранено":"☆ Сохранить"}</button>
+      <button class="secondary" style="flex:0 0 auto" onclick="speakWord(${i})" title="Произнести слово">🔊</button>
+    </div></div>`).join("")||'<p class="muted">Ничего не найдено.</p>';
+}
+function saveWord(i) {
+  const word=DICTIONARY[i][0], u=user(), k=u.words.indexOf(word);
+  if(k>=0)u.words.splice(k,1); else u.words.push(word);
+  updateUser(u);
+  const q=document.getElementById("wordSearch")?.value||"";
+  dictionaryPage();
+  const inp=document.getElementById("wordSearch");
+  if(inp) inp.value=q;
+  filterWords();
+}
+function speakWord(i) { speakText(DICTIONARY[i][0],"en-US"); }
+function practiceWords() {
+  const words=user().words;
+  if(!words.length)return alert("Сначала сохрани несколько слов.");
+  const known=words.filter(x=>DICTIONARY.some(w=>w[0]===x));if(!known.length)return alert("Сохрани слова из словаря, чтобы тренироваться.");const e=DICTIONARY.find(w=>w[0]===pick(known));
+  const tr=x=>x[1].split(" / ")[0];
+  const opts=shuffle([e,...shuffle(DICTIONARY.filter(d=>d!==e)).slice(0,3)]);
+  document.getElementById("practiceBox").innerHTML=`<h2>Как переводится «${esc(e[0])}»?</h2>`+
+    opts.map(o=>`<button class="option" onclick="this.classList.add('${o===e?"correct":"wrong"}');if(${o===e})setTimeout(practiceWords,900)">${esc(tr(o))}</button>`).join("");
+}
+
+const ENGLISH_ALPHABET = [
+["A","a","эй","/eɪ/"],["B","b","би","/biː/"],["C","c","си","/siː/"],["D","d","ди","/diː/"],
+["E","e","и","/iː/"],["F","f","эф","/ɛf/"],["G","g","джи","/dʒiː/"],["H","h","эйч","/eɪtʃ/"],
+["I","i","ай","/aɪ/"],["J","j","джей","/dʒeɪ/"],["K","k","кей","/keɪ/"],["L","l","эл","/ɛl/"],
+["M","m","эм","/ɛm/"],["N","n","эн","/ɛn/"],["O","o","оу","/oʊ/"],["P","p","пи","/piː/"],
+["Q","q","кью","/kjuː/"],["R","r","ар","/ɑːr/"],["S","s","эс","/ɛs/"],["T","t","ти","/tiː/"],
+["U","u","ю","/juː/"],["V","v","ви","/viː/"],["W","w","дабл-ю","/ˈdʌbəl.juː/"],
+["X","x","экс","/ɛks/"],["Y","y","уай","/waɪ/"],["Z","z","зед (брит.) / зи (амер.)","/zɛd/ or /ziː/"]
+];
+const RUSSIAN_ALPHABET = "А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я".split(" ");
+const TAJIK_ALPHABET = "А Б В Г Ғ Д Е Ё Ж З И Ӣ Й К Қ Л М Н О П Р С Т У Ӯ Ф Х Ҳ Ч Ҷ Ш Ъ Э Ю Я".split(" ");
+function alphabetPage() {
+  document.getElementById("content").innerHTML=`
+    <h1>🔤 Алфавитҳо</h1>
+    <p class="muted">Английский, русский и таджикский алфавиты. Нажми на кнопку, чтобы услышать название буквы.</p>
+    <div class="row" style="margin-bottom:16px">
+      <button class="primary" onclick="renderAlphabet('en')">English</button>
+      <button class="secondary" onclick="renderAlphabet('ru')">Русский</button>
+      <button class="secondary" onclick="renderAlphabet('tg')">Тоҷикӣ</button>
+    </div>
+    <div id="alphabetList"></div>`;
+  renderAlphabet("en");
+}
+function renderAlphabet(kind) {
+  const box=document.getElementById("alphabetList");
+  if(kind==="en") {
+    box.innerHTML=`<div class="grid">${ENGLISH_ALPHABET.map(a=>`
+      <div class="card alphabet-card"><div class="letter" style="font-size:32px">${a[0]} ${a[1]}</div>
+      <p><strong>${a[2]}</strong></p><p>${a[3]}</p>
+      <button class="secondary" onclick="speakLetter('${a[0]}')">🔊 Слушать</button></div>`).join("")}</div>`;
+    return;
+  }
+  const letters=kind==="ru"?RUSSIAN_ALPHABET:TAJIK_ALPHABET;
+  const lang=kind==="ru"?"ru-RU":"tg-TJ";
+  box.innerHTML=`<div class="grid">${letters.map((letter,i)=>`
+    <div class="card alphabet-card"><div class="letter" style="font-size:38px">${letter}</div>
+    <p>${kind==="ru"?"Русская буква":"Ҳарфи тоҷикӣ"} №${i+1}</p>
+    <button class="secondary" onclick="speakText('${letter}','${lang}')">🔊 Слушать</button></div>`).join("")}</div>
+    <p class="muted">Примечание: наличие и качество таджикского голоса зависит от голосов, установленных в браузере и операционной системе.</p>`;
+}
+function speakLetter(letter) {
+  speakText(letter,"en-US");
+}
+
+function saveLanguageSetting() {
+  const u=user();
+  u.language=document.getElementById("languageSetting").value;
+  updateUser(u);
+  alert("Язык интерфейса сохранён в профиле. Полный перевод всех экранов можно добавить отдельным этапом.");
+}
+
+function achievementsPage() {
+  const u=user();
+  const completed=Object.keys(u.completed).filter(k=>u.completed[k]).length;
+  const total=Object.values(u.scores).reduce((a,b)=>a+b,0);
+  const achievements=[
+    ["🌟","Первый шаг","Пройди первый тест",completed>=1],
+    ["📚","Любознательный","Сохрани 5 слов",u.words.length>=5],
+    ["🏆","Мастер тестов","Пройди 3 уровня",completed>=3],
+    ["💎","Отличный результат","Набери 16 баллов в одном тесте",Object.values(u.scores).some(s=>s>=16)],
+    ["🔥","Огонёк","Заходи 3 дня подряд",u.best>=3],
+    ["🌋","Неделя огня","Заходи 7 дней подряд",u.best>=7],
+    ["🎮","Игрок","Набери 20 баллов в играх",u.gamePoints>=20]
+  ];
+  document.getElementById("content").innerHTML=`
+    <h1>🏆 Достижения</h1><div class="grid">
+    ${achievements.map(a=>`<div class="card"><div style="font-size:36px">${a[0]}</div>
+    <h2>${a[1]}</h2><p class="muted">${a[2]}</p>
+    <span class="tag">${a[3]?"Получено ✓":"Ещё впереди"}</span></div>`).join("")}
+    </div><div class="card"><h2>Статистика</h2>
+    <p>Пройдено тестов: ${completed}</p><p>Баллы за тесты: ${total}</p>
+    <p>Баллы за игры: ${u.gamePoints}</p>
+    <p>Огонёк: 🔥 ${u.streak} (рекорд ${u.best})</p>
+    <p>Сохранено слов: ${u.words.length}</p></div>`;
+}
+function settingsPage() {
+  const u=user();
+  document.getElementById("content").innerHTML=`
+    <h1>⚙️ Настройки</h1><div class="card">
+    <h2>Профиль</h2>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+      ${avatarHtml(u,"lg")}
+      <div><strong style="font-size:18px">${esc(u.name)}</strong><div class="muted">${esc(currentUser==="__guest__"?"гостевой вход":currentUser)}</div></div>
+    </div>
+    <label>Язык интерфейса</label>
+    <select id="languageSetting">
+      <option value="ru" ${u.language==="ru"?"selected":""}>Русский</option>
+      <option value="en" ${u.language==="en"?"selected":""}>English</option>
+      <option value="tg" ${u.language==="tg"?"selected":""}>Тоҷикӣ</option>
+      <option value="zh" ${u.language==="zh"?"selected":""}>中文（简体）</option>
+    </select>
+    <div class="row">
+      <button class="primary" onclick="saveLanguageSetting()">Сохранить язык</button>
+      <button class="secondary" onclick="toggleDarkMode()">Светлая / тёмная тема</button>
+      <button class="secondary" onclick="showPage('shop')">🎨 Магазин тем и 3D</button>
+    </div>
+    <p class="muted" style="margin-top:12px">Демо-версия работает в этом браузере. Для настоящей регистрации с любого устройства нужен сервер.</p>
+    </div>`;
+}
+function toggleDarkMode(){
+  document.body.classList.toggle("dark");
+  safeSet("le_theme",document.body.classList.contains("dark")?"dark":"light");
+  const u=user();
+  if(u.themeId && u.themeId!=="indigo"){
+    // Переключаем базовый светлый/тёмный режим, сохраняя акцент
+    u.themeId=null;
+    u.theme="";
+    updateUser(u);
+    applyTheme();
+  }
+}
+if(safeGet("le_theme")==="dark")document.body.classList.add("dark");
+
+// ===== Утилиты =====
+const todayStr=()=>new Date().toLocaleDateString("sv");
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+async function hashPass(p){
+  try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("le:"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+  catch(e){let h=5381;for(const c of "le:"+p)h=((h*33)^c.charCodeAt(0))>>>0;return "x"+h.toString(16);}
+}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}
+
+// ===== Лимит этапов =====
+function stagesLeft(){return DAILY_LIMIT-user().daily.stages;}
+function useStage(){const u=user();u.daily.stages++;updateUser(u);}
+function startStageTwo(level){useStage();renderQuestion(level);}
+function limitPage(){
+  document.getElementById("content").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:54px">⏳</div>
+  <h1>Лимит на сегодня исчерпан</h1><p>В день можно пройти не более ${DAILY_LIMIT} этапов. Приходи завтра, а пока поиграй или почитай сказки!</p>
+  <button class="primary" onclick="showPage('games')">🎮 Игры</button> <button class="secondary" onclick="showPage('stories')">📚 Сказки</button></div>`;
+}
+
+// ===== Огонёк за ежедневный вход =====
+function touchStreak(){
+  const u=user(),t=todayStr();
+  if(u.last===t)return 0;
+  const d=new Date();d.setDate(d.getDate()-1);
+  u.streak=(u.last===d.toLocaleDateString("sv"))?u.streak+1:1;
+  u.best=Math.max(u.best,u.streak);u.last=t;
+  updateUser(u);return u.streak;
+}
+
+// ===== Слова для игр и управление состоянием игр =====
+const EXTRA_WORDS=[["cat","кошка"],["dog","собака"],["house","дом"],["sun","солнце"],["moon","луна"],["tree","дерево"],["river","река"],["mountain","гора"],["teacher","учитель"],["doctor","врач"],["music","музыка"],["bread","хлеб"],["summer","лето"],["winter","зима"],["garden","сад"],["kitchen","кухня"],["flower","цветок"],["bridge","мост"],["orange","апельсин"],["happy","счастливый"],["strong","сильный"],["travel","путешествовать"],["library","библиотека"],["market","рынок"],["hospital","больница"],["holiday","праздник"],["computer","компьютер"],["mother","мама"],["father","папа"],["city","город"]];
+function gamePool(){
+  const seen=new Set();
+  const out=[];
+  for(const w of [...DICTIONARY.map(d=>[d[0],d[1].split(" / ")[0],d[3]]),...EXTRA_WORDS.map(w=>[w[0],w[1],"A1"])]){
+    const k=String(w[0]||"").toLowerCase();
+    if(!/^[a-z]+$/.test(k)||seen.has(k))continue;
+    seen.add(k);
+    out.push([k,w[1],w[2]]);
+  }
+  return out;
+}
+function addGamePoints(n){
+  const u=user();u.gamePoints=(u.gamePoints||0)+n;updateUser(u);
+  const el=document.getElementById("gpTotal");if(el)el.textContent=u.gamePoints;
+  const el2=document.getElementById("gpStage");if(el2)el2.textContent=u.gamePoints;
+}
+const gbox=()=>document.getElementById("gameBox");
+
+let hm=null,sc=null,qz=null,sp=null,sb=null,wb=null,mc=null,er=null;
+let qzTimer=null,mcTimer=null,wbTimer=null,speakTimer=null,activeGameId=null;
+let Q=null;
+
+function cleanupGames(){
+  if(Q&&Q.iv)clearInterval(Q.iv);
+  Q=null;
+  if(qzTimer){clearTimeout(qzTimer);qzTimer=null;}
+  if(mcTimer){clearTimeout(mcTimer);mcTimer=null;}
+  if(wbTimer){clearTimeout(wbTimer);wbTimer=null;}
+  if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}
+  hm=null;sc=null;qz=null;sp=null;sb=null;wb=null;mc=null;er=null;
+  activeGameId=null;
+}
+
+const ALL_GAMES=[
+  {id:"hangman",icon:"🪢",title:"Hangman",desc:"Угадай слово по буквам. 6 ошибок — и игра окончена.",tag:"+5 баллов",start:()=>startHangman()},
+  {id:"scramble",icon:"🔀",title:"Word Scramble",desc:"Собери слово из перемешанных букв.",tag:"+3 балла",start:()=>startScramble()},
+  {id:"quiz",icon:"🎯",title:"Translation Quiz",desc:"10 слов — выбери правильный перевод.",tag:"до +10 баллов",start:()=>startQuiz()},
+  {id:"spell",icon:"👂",title:"Spelling",desc:"Послушай слово и напиши его правильно.",tag:"+2 балла",start:()=>startSpell()},
+  {id:"gSent",icon:"🧩",title:"Sentence Builder",desc:"Составь предложение из перемешанных слов.",tag:"+10 баллов",start:()=>gSent()},
+  {id:"gBattle",icon:"⚔️",title:"Word Battle",desc:"10 раундов против бота: кто больше слов переведёт.",tag:"+25 баллов",start:()=>gBattle()},
+  {id:"gMill",icon:"💰",title:"Millionaire Quiz",desc:"15 вопросов подряд. Одна ошибка — конец игры.",tag:"до +225 баллов",start:()=>gMill()},
+  {id:"gEscape",icon:"🚪",title:"Escape Room",desc:"Реши 4 английские загадки и открой все двери.",tag:"+30 баллов",start:()=>gEscape()},
+  {id:"gSpeed",icon:"⚡",title:"Speed Challenge",desc:"20 вопросов за 60 секунд на скорость.",tag:"до +100 баллов",start:()=>gSpeed()},
+  {id:"gMem",icon:"🃏",title:"Memory Cards",desc:"Найди все пары: английское слово и перевод.",tag:"+20 баллов",start:()=>gMem()}
+];
+
+function gamesPage(){
+  cleanupGames();
+  const off=LS("le_gameoff",{});
+  const list=ALL_GAMES.filter(g=>!off[g.id]);
+  document.getElementById("content").innerHTML=`
+  <div id="gamesMenu">
+    <h1>🎮 Английские игры</h1>
+    <p class="muted">Нажми на любую игру — она сразу откроется! Игры не расходуют дневной лимит. Баллы за игры: <strong id="gpTotal">${user().gamePoints}</strong></p>
+    <div class="grid">
+      ${list.map(g=>`
+      <div class="card game-card" onclick="openGame('${g.id}')">
+        <div>
+          <div class="game-icon">${g.icon}</div>
+          <span class="tag">${g.tag}</span>
+          <h2 style="margin:10px 0 6px">${g.title}</h2>
+          <p class="muted" style="margin-top:0">${g.desc}</p>
+        </div>
+        <button type="button" class="primary" style="width:100%" onclick="event.stopPropagation();openGame('${g.id}')">Играть →</button>
+      </div>`).join("")}
+    </div>
+  </div>
+  <div id="gameStage" class="hidden">
+    <div class="game-topbar">
+      <button type="button" class="secondary" onclick="closeGame()">← Все игры</button>
+      <strong id="activeGameTitle" style="font-size:16px"></strong>
+      <span class="tag">Баллы: <span id="gpStage">${user().gamePoints}</span></span>
+    </div>
+    <div id="gameBox"></div>
+  </div>`;
+}
+
+function openGame(id){
+  const g=ALL_GAMES.find(x=>x.id===id);
+  if(!g)return;
+  if(!document.getElementById("gameStage"))gamesPage();
+  cleanupGames();
+  stopSpeech();
+  activeGameId=id;
+  document.getElementById("gamesMenu").classList.add("hidden");
+  document.getElementById("gameStage").classList.remove("hidden");
+  document.getElementById("activeGameTitle").textContent=g.icon+" "+g.title;
+  const gp=document.getElementById("gpStage");
+  if(gp)gp.textContent=user().gamePoints;
+  window.scrollTo({top:0,behavior:"auto"});
+  g.start();
+}
+
+function closeGame(){
+  cleanupGames();
+  stopSpeech();
+  if(currentPage!=="games"){showPage("games");return;}
+  const menu=document.getElementById("gamesMenu");
+  const stage=document.getElementById("gameStage");
+  if(menu&&stage){
+    stage.classList.add("hidden");
+    menu.classList.remove("hidden");
+    const box=gbox();if(box)box.innerHTML="";
+    const gp=document.getElementById("gpTotal");if(gp)gp.textContent=user().gamePoints;
+    window.scrollTo({top:0,behavior:"auto"});
+  } else {
+    gamesPage();
+  }
+}
+
+// --- Hangman ---
+function hmSvg(n){
+  const p=['<circle cx="150" cy="60" r="18"/>','<path d="M150 78V130"/>','<path d="M150 90L125 115"/>','<path d="M150 90L175 115"/>','<path d="M150 130L130 165"/>','<path d="M150 130L170 165"/>'];
+  return `<svg viewBox="0 0 220 190" width="190" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"><path d="M20 180H120M70 180V10H150V42"/>${p.slice(0,n).join("")}</svg>`;
+}
+function startHangman(){
+  const w=pick(gamePool());
+  hm={w:w[0],tr:w[1],lv:w[2],g:[],bad:0,paid:false};
+  renderHangman();
+}
+function renderHangman(){
+  if(!hm||!gbox())return;
+  const lost=hm.bad>=6,won=[...hm.w].every(c=>hm.g.includes(c)),end=lost||won;
+  gbox().innerHTML=`<div class="card" style="text-align:center"><span class="tag">HANGMAN · ${hm.lv}</span>
+  <div>${hmSvg(hm.bad)}</div>
+  <div class="word" style="letter-spacing:6px;font-family:monospace;margin:10px 0">${[...hm.w].map(c=>hm.g.includes(c)||lost?c:"_").join(" ")}</div>
+  <p class="muted">Подсказка: ${esc(hm.tr)} · Ошибок: ${hm.bad} из 6</p>
+  ${end?`<h2>${won?"🎉 Ты выиграл! +5 баллов":"😢 Слово: "+esc(hm.w)}</h2><div class="row" style="max-width:360px;margin:0 auto"><button class="primary" onclick="startHangman()">Новая игра</button><button class="secondary" onclick="closeGame()">← Все игры</button></div>`
+  :`<div style="max-width:520px;margin:0 auto">${"abcdefghijklmnopqrstuvwxyz".split("").map(l=>`<button class="secondary key" ${hm.g.includes(l)?"disabled":""} onclick="guessLetter('${l}')">${l.toUpperCase()}</button>`).join("")}</div>`}</div>`;
+}
+function guessLetter(l){
+  if(!hm||hm.bad>=6||hm.g.includes(l))return;
+  const alreadyWon=[...hm.w].every(c=>hm.g.includes(c));
+  if(alreadyWon)return;
+  hm.g.push(l);
+  if(!hm.w.includes(l)){hm.bad++;snd(220,.08);}else{snd(650,.06);}
+  if([...hm.w].every(c=>hm.g.includes(c))&&!hm.paid){hm.paid=true;addGamePoints(5);snd(880,.18);}
+  renderHangman();
+}
+document.addEventListener("keydown",e=>{
+  if(hm&&currentPage==="games"&&activeGameId==="hangman"&&/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){
+    guessLetter(e.key.toLowerCase());
+  }
+});
+
+// --- Word Scramble ---
+function startScramble(){
+  const pool=gamePool().filter(x=>x[0].length>=4);
+  const w=pick(pool);
+  let s=w[0];
+  for(let k=0;k<25&&s===w[0];k++)s=shuffle([...w[0]]).join("");
+  sc={w:w[0],tr:w[1],s};
+  renderScramble();
+}
+function renderScramble(msg=""){
+  if(!sc||!gbox())return;
+  gbox().innerHTML=`<div class="card" style="text-align:center"><span class="tag">WORD SCRAMBLE</span>
+  <div class="word" style="letter-spacing:8px;margin:14px 0">${sc.s.toUpperCase()}</div>
+  <p class="muted">Подсказка: ${esc(sc.tr)}</p>
+  <form onsubmit="checkScramble(event)" style="max-width:400px;margin:0 auto">
+    <input id="scIn" class="gameInput" autocomplete="off" autocapitalize="off" placeholder="Твой ответ" required>
+    <div class="row">
+      <button class="primary">Проверить</button>
+      <button type="button" class="secondary" onclick="startScramble()">Другое слово</button>
+    </div>
+  </form>
+  <p style="margin-top:10px">${msg}</p></div>`;
+  document.getElementById("scIn")?.focus();
+}
+function checkScramble(e){
+  e.preventDefault();
+  if(!sc||!gbox())return;
+  const val=(document.getElementById("scIn")?.value||"").trim().toLowerCase();
+  if(val===sc.w){
+    snd(820,.14);
+    addGamePoints(3);
+    gbox().innerHTML=`<div class="card" style="text-align:center"><h2>✅ Верно: ${esc(sc.w)} · +3 балла</h2><div class="row" style="max-width:340px;margin:0 auto"><button class="primary" onclick="startScramble()">Дальше →</button><button class="secondary" onclick="closeGame()">← Все игры</button></div></div>`;
+  } else {
+    snd(220,.1);
+    renderScramble("❌ Не то. Попробуй ещё!");
+  }
+}
+
+// --- Translation Quiz ---
+function startQuiz(){
+  if(qzTimer){clearTimeout(qzTimer);qzTimer=null;}
+  qz={score:0,round:0,total:10};
+  qzNext();
+}
+function qzNext(){
+  if(!qz||!gbox())return;
+  if(qz.round>=qz.total){
+    const scVal=qz.score;
+    qz=null;
+    addGamePoints(scVal);
+    gbox().innerHTML=`<div class="card" style="text-align:center"><h2>Результат: ${scVal} из 10 🎉</h2><p>+${scVal} баллов</p><div class="row" style="max-width:340px;margin:0 auto"><button class="primary" onclick="startQuiz()">Ещё раз</button><button class="secondary" onclick="closeGame()">← Все игры</button></div></div>`;
+    return;
+  }
+  const pool=gamePool(),w=pick(pool);
+  qz.cur=w;
+  qz.opts=shuffle([w,...shuffle(pool.filter(x=>x[1]!==w[1])).slice(0,3)]);
+  qz.done=false;
+  gbox().innerHTML=`<div class="card"><span class="tag">QUIZ ${qz.round+1}/${qz.total}</span>
+  <div class="progress" style="margin:10px 0"><div style="width:${qz.round/qz.total*100}%"></div></div>
+  <h2>Как переводится «${esc(w[0])}»? <button type="button" class="secondary" style="padding:6px 10px" onclick="speakText('${w[0]}','en-US')">🔊</button></h2>
+  ${qz.opts.map((o,i)=>`<button type="button" class="option" onclick="qzPick(${i},this)">${esc(o[1])}</button>`).join("")}</div>`;
+}
+function qzPick(i,btn){
+  if(!qz||qz.done||!gbox())return;
+  qz.done=true;
+  const ok=qz.opts[i]===qz.cur;
+  if(ok){qz.score++;snd(800,.1);}else{wrongW(qz.cur[0]);snd(220,.12);}
+  btn.classList.add(ok?"correct":"wrong");
+  if(!ok){
+    const idx=qz.opts.indexOf(qz.cur);
+    const allBtns=gbox().querySelectorAll(".option");
+    if(allBtns[idx])allBtns[idx].classList.add("correct");
+  }
+  qz.round++;
+  qzTimer=setTimeout(()=>{qzTimer=null;qzNext();},900);
+}
+
+// --- Spelling ---
+function startSpell(){
+  sp={w:pick(gamePool())};
+  renderSpell();
+  speakText(sp.w[0],"en-US");
+}
+function renderSpell(msg=""){
+  if(!sp||!gbox())return;
+  gbox().innerHTML=`<div class="card" style="text-align:center"><span class="tag">SPELLING</span>
+  <p>Послушай слово и напиши его по-английски.</p>
+  <button type="button" class="primary" onclick="if(sp)speakText(sp.w[0],'en-US')">🔊 Послушать ещё раз</button>
+  <form onsubmit="checkSpell(event)" style="max-width:400px;margin:14px auto 0">
+    <input id="spIn" class="gameInput" autocomplete="off" autocapitalize="off" placeholder="Напиши слово" required>
+    <div class="row">
+      <button class="primary">Проверить</button>
+      <button type="button" class="secondary" onclick="startSpell()">Другое слово</button>
+    </div>
+  </form>
+  <p class="muted">Подсказка: ${esc(sp.w[1])}</p><p>${msg}</p></div>`;
+  document.getElementById("spIn")?.focus();
+}
+function checkSpell(e){
+  e.preventDefault();
+  if(!sp||!gbox())return;
+  const val=(document.getElementById("spIn")?.value||"").trim().toLowerCase();
+  if(val===sp.w[0]){
+    snd(820,.14);
+    addGamePoints(2);
+    gbox().innerHTML=`<div class="card" style="text-align:center"><h2>✅ Верно: ${esc(sp.w[0])} · +2 балла</h2><div class="row" style="max-width:340px;margin:0 auto"><button class="primary" onclick="startSpell()">Дальше →</button><button class="secondary" onclick="closeGame()">← Все игры</button></div></div>`;
+  } else {
+    snd(220,.1);
+    renderSpell("❌ Не совсем. Послушай ещё раз.");
+  }
+}
+
+// ===== Помощник =====
+const HELP_TIPS={auth:"Зарегистрируйся, войди в аккаунт или нажми «Продолжить без регистрации».",home:"Здесь твой огонёк 🔥, лимит этапов на сегодня и общая статистика.",levels:"Выбери уровень и пройди тест из 2 этапов. В день доступно 4 этапа.",stories:"Открой историю, слушай её и нажми «Показать перевод».",dictionary:"Сохраняй слова звёздочкой ☆, затем жми «Тренировка слов».",games:"Выбери любую игру — она сразу откроется на весь экран. Баллы и XP копятся в профиле.",alphabet:"Выбери язык алфавита и нажимай 🔊, чтобы услышать букву.",achievements:"Здесь все награды. Заходи каждый день, чтобы получать огонёк.",settings:"Здесь можно сменить язык, светлую/тёмную тему и открыть магазин тем."};
+const HELP_FAQ=[
+ ["Как пройти тест?","Открой «Уровни», выбери уровень. Тест состоит из 2 этапов по 15 вопросов. Выбери ответ и нажми «Проверить ответ», затем «Следующий вопрос». Проходной балл — 21 из 30.","тест уровень вопрос пройти балл"],
+ ["Почему тест не начинается?","В день можно пройти не более 4 этапов (2 теста). Лимит обновляется завтра. Игры, сказки и словарь доступны всегда.","лимит этап день не начинается нельзя"],
+ ["Что такое огонёк 🔥?","Это серия дней подряд. Заходи в программу каждый день — число растёт. Если пропустить день, серия начнётся заново.","огонёк огонек серия вход каждый день streak"],
+ ["Как купить тему, 3D-тему или рамку аватарки?","Открой «🎨 Магазин тем» в левом меню. Там 4 вкладки: обычные темы, 3D-темы (с предпросмотром 👁️), аватарки и темы аватарок. XP копится за игры, тесты и достижения.","тема 3d 3д аватарка рамка магазин купить xp"],
+ ["Как играть в Hangman?","Нажимай буквы на экране или клавиатуре. Подсказка — перевод слова. У тебя 6 ошибок. За победу +5 баллов.","hangman виселица игра буквы"],
+ ["Как сохранить слово?","В «Словаре» нажми «☆ Сохранить» у слова. Повторное нажатие уберёт слово из сохранённых.","слово словарь сохранить избранное"],
+ ["Как слушать истории?","Открой «Сказки», выбери историю и нажми «🔊 Слушать текст». Есть пауза, продолжение и стоп.","сказка история слушать озвучка звук голос"],
+ ["Как включить тёмную тему?","Открой «Настройки» и нажми «Переключить светлую/тёмную тему».","тема тёмная темная настройки"],
+ ["Пропал прогресс","Данные хранятся в этом браузере. Если очистить данные сайта или открыть другой браузер, прогресс не будет виден.","прогресс пропал данные потерял браузер"]
+];
+function toggleHelper(){
+  const p=document.getElementById("helperPanel");
+  if(p){p.remove();return;}
+  document.body.insertAdjacentHTML("beforeend",`<div class="card" id="helperPanel"><h2>💡 Помощник</h2>
+  <p class="notice"><strong>Подсказка:</strong> <span id="helpTip"></span></p>
+  <input id="helpQ" placeholder="Задай вопрос..." oninput="helperSearch()" autocomplete="off">
+  <div id="helpList"></div></div>`);
+  document.getElementById("helpTip").textContent=HELP_TIPS[currentPage]||HELP_TIPS.home;
+  helperSearch();
+}
+function helperSearch(){
+  const q=document.getElementById("helpQ").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list=q.length?HELP_FAQ.filter(f=>q.some(w=>(f[0]+" "+f[2]).toLowerCase().includes(w))):HELP_FAQ;
+  document.getElementById("helpList").innerHTML=list.length?list.map(f=>`<button class="secondary" onclick="helperShow(this)" data-a="${esc(f[1])}">${esc(f[0])}</button>`).join(""):'<p class="muted">Ответ не найден. Попробуй другие слова.</p>';
+}
+function helperShow(b){
+  const old=b.nextElementSibling;
+  if(old&&old.classList.contains("notice")){old.remove();return;}
+  b.insertAdjacentHTML("afterend",'<p class="notice"></p>');b.nextElementSibling.textContent=b.dataset.a;
+}
+
+// ===== РАСШИРЕНИЕ: XP, достижения, игры, обучение, админ-панель =====
+const LS=(k,d)=>{try{const raw=safeGet(k);if(raw==null)return d;const v=JSON.parse(raw);if(v==null)return d;if(Array.isArray(d)&&!Array.isArray(v))return d;if(d&&typeof d==="object"&&!Array.isArray(d)&&(typeof v!=="object"||Array.isArray(v)))return d;return v;}catch(e){return d}};
+const SV=(k,v)=>safeSet(k,JSON.stringify(v));
+const ADMIN_PASS="admin123"; // ← СМЕНИТЕ ПАРОЛЬ АДМИНИСТРАТОРА
+const $c=()=>document.getElementById("content");
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const IS="padding:10px;border-radius:10px;border:1px solid var(--border);width:100%;margin:4px 0;background:var(--card);color:var(--text)";
+const tb=(h,r)=>`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr>${h.map(x=>`<th style="text-align:left;padding:6px;border-bottom:1px solid var(--border)">${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map(c=>`<td style="padding:6px;border-bottom:1px solid var(--border)">${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+function snd(f=600,d=.12){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.08;o.start();o.stop(a.currentTime+d);}catch(e){}}
+function mic(cb){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast("Распознавание речи не поддерживается этим браузером (нужен Chrome)");return;}const r=new R();r.lang="en-US";r.onresult=e=>cb(e.results[0][0].transcript);r.onerror=()=>toast("Не удалось распознать речь");r.start();}
+
+// --- XP и уровни аккаунта ---
+const TITLES=[[100,"Ultimate Master"],[50,"English Legend"],[25,"English Champion"],[10,"Smart Student"],[5,"Active Learner"],[1,"Beginner User"]];
+const lvl=x=>Math.min(100,Math.floor(Math.sqrt(x/20))+1);
+const ttl=l=>TITLES.find(t=>l>=t[0])[1];
+function gainXP(n){const u=user(),a=lvl(u.xp||0);u.xp=(u.xp||0)+n;updateUser(u);const b=lvl(u.xp);if(b>a)toast("⭐ Новый уровень аккаунта: "+b+" — "+ttl(b));checkAch();renderAccount();}
+const ACH=[["bronze","🥉 Bronze Member","100 XP",u=>u.xp>=100,20],["silver","🥈 Silver Member","500 XP",u=>u.xp>=500,50],["gold","🥇 Gold Member","2000 XP",u=>u.xp>=2000,100],["master","👑 English Master","10000 XP",u=>u.xp>=10000,500],["s7","🔥 7 Days Streak","7 дней подряд",u=>Math.max(u.streak,u.best)>=7,70],["s30","⚡ 30 Days Streak","30 дней подряд",u=>Math.max(u.streak,u.best)>=30,300],["w1000","📚 1000 Words Learned","1000 слов в словаре",u=>u.words.length>=1000,500]];
+function checkAch(){const u=user();u.xp=u.xp||0;u.ach=u.ach||{};let ch=0;ACH.forEach(a=>{if(!u.ach[a[0]]&&a[3](u)){u.ach[a[0]]=1;u.xp+=a[4];ch=1;toast("🏆 "+a[1]+" +"+a[4]+" XP");}});if(ch)updateUser(u);}
+// --- Темы, 3D-темы, аватарки и рамки аватарок ---
+const COLOR_THEMES = [
+  {id:"indigo",name:"Indigo",price:0,primary:"#5b5ce2",primary2:"#8875f5",pageBg:"linear-gradient(135deg,#dbe7ff,#f0e6ff 45%,#ffe9f3)",blob1:"#8b8cf5",blob2:"#ff9ccf",dark:false},
+  {id:"emerald",name:"Emerald Forest",price:60,primary:"#059669",primary2:"#10b981",pageBg:"linear-gradient(135deg,#d1fae5,#ecfdf5 50%,#cffafe)",blob1:"#34d399",blob2:"#2dd4bf",dark:false},
+  {id:"rose",name:"Rose Blossom",price:80,primary:"#e11d48",primary2:"#fb7185",pageBg:"linear-gradient(135deg,#ffe4e6,#fdf2f8 50%,#ffedd5)",blob1:"#fb7185",blob2:"#f472b6",dark:false},
+  {id:"orange",name:"Sunset Orange",price:90,primary:"#ea580c",primary2:"#fb923c",pageBg:"linear-gradient(135deg,#ffedd5,#fef3c7 50%,#fee2e2)",blob1:"#fb923c",blob2:"#facc15",dark:false},
+  {id:"ocean",name:"Ocean Breeze",price:100,primary:"#0284c7",primary2:"#38bdf8",pageBg:"linear-gradient(135deg,#e0f2fe,#dbeafe 50%,#cffafe)",blob1:"#38bdf8",blob2:"#60a5fa",dark:false},
+  {id:"slate",name:"Slate Modern",price:100,primary:"#334155",primary2:"#64748b",pageBg:"linear-gradient(135deg,#e2e8f0,#f1f5f9 50%,#e0e7ff)",blob1:"#94a3b8",blob2:"#cbd5e1",dark:false},
+  {id:"violet",name:"Royal Violet",price:110,primary:"#7c3aed",primary2:"#a78bfa",pageBg:"linear-gradient(135deg,#ede9fe,#fae8ff 50%,#e0e7ff)",blob1:"#a78bfa",blob2:"#e879f9",dark:false},
+  {id:"mint",name:"Mint Fresh",price:110,primary:"#0d9488",primary2:"#2dd4bf",pageBg:"linear-gradient(135deg,#ccfbf1,#ecfeff 50%,#dcfce7)",blob1:"#2dd4bf",blob2:"#86efac",dark:false},
+  {id:"sakura",name:"Sakura Pink",price:120,primary:"#db2777",primary2:"#f472b6",pageBg:"linear-gradient(135deg,#fce7f3,#fdf4ff 50%,#fff1f2)",blob1:"#f472b6",blob2:"#f9a8d4",dark:false},
+  {id:"sky",name:"Sky Horizon",price:120,primary:"#2563eb",primary2:"#60a5fa",pageBg:"linear-gradient(135deg,#dbeafe,#e0f2fe 50%,#ede9fe)",blob1:"#60a5fa",blob2:"#a5b4fc",dark:false},
+  {id:"honey",name:"Amber Honey",price:130,primary:"#d97706",primary2:"#fbbf24",pageBg:"linear-gradient(135deg,#fef3c7,#fffbeb 50%,#ffedd5)",blob1:"#fbbf24",blob2:"#fdba74",dark:false},
+  {id:"mocha",name:"Mocha Warm",price:130,primary:"#78350f",primary2:"#b45309",pageBg:"linear-gradient(135deg,#f5e6d3,#efe3d4 50%,#fdebd0)",blob1:"#c2855b",blob2:"#d9a066",dark:false},
+  {id:"crimson",name:"Crimson Velvet",price:140,primary:"#be123c",primary2:"#f43f5e",pageBg:"linear-gradient(135deg,#ffe4e6,#fecdd3 50%,#f3e8ff)",blob1:"#f43f5e",blob2:"#c084fc",dark:false},
+  {id:"lavender",name:"Lavender Mist",price:140,primary:"#6d28d9",primary2:"#c084fc",pageBg:"linear-gradient(135deg,#f3e8ff,#ede9fe 50%,#dbeafe)",blob1:"#c084fc",blob2:"#93c5fd",dark:false},
+  {id:"berry",name:"Berry Twilight",price:150,primary:"#a21caf",primary2:"#e879f9",pageBg:"linear-gradient(135deg,#2e1065,#4a044e 55%,#1e1b4b)",blob1:"#e879f9",blob2:"#818cf8",dark:true},
+  {id:"nordic",name:"Nordic Ice",price:160,primary:"#0ea5e9",primary2:"#67e8f9",pageBg:"linear-gradient(135deg,#0f172a,#164e63 55%,#1e293b)",blob1:"#38bdf8",blob2:"#22d3ee",dark:true},
+  {id:"obsidian",name:"Obsidian Gold",price:200,primary:"#f59e0b",primary2:"#fbbf24",pageBg:"linear-gradient(135deg,#09090b,#1c1917 55%,#292524)",blob1:"#d97706",blob2:"#78350f",dark:true},
+  {id:"cyber",name:"Cyber Neon",price:220,primary:"#06b6d4",primary2:"#d946ef",pageBg:"linear-gradient(135deg,#090d16,#1b1035 55%,#062c3b)",blob1:"#06b6d4",blob2:"#e879f9",dark:true}
+];
+
+const THEMES_3D = [
+  {id:"crystal3d",name:"🧊 Crystal Glass 3D",price:150,desc:"Объёмное матовое стекло, голубое свечение и парящие 3D-формы.",primary:"#0284c7",primary2:"#38bdf8",pageBg:"linear-gradient(135deg,#dbeafe,#e0f2fe 45%,#f5f3ff)",blob1:"#38bdf8",blob2:"#818cf8",dark:false,extrude:"rgba(14,165,233,.28)",rim:"rgba(56,189,248,.6)",btn3d:"#0369a1",g3d:"rgba(14,165,233,.25)",s3dBg:"rgba(255,255,255,.32)",s3dBorder:"rgba(56,189,248,.7)",s3dGlow:"rgba(56,189,248,.45)"},
+  {id:"arcade3d",name:"🕹️ Retro Arcade 3D",price:180,desc:"Сочные выпуклые 3D-кнопки и яркие ретро-тени с эффектом нажатия.",primary:"#7c3aed",primary2:"#f97316",pageBg:"linear-gradient(135deg,#fef08a,#fed7aa 40%,#fbcfe8 80%,#ddd6fe)",blob1:"#f97316",blob2:"#8b5cf6",dark:false,extrude:"rgba(76,29,149,.35)",rim:"rgba(249,115,22,.6)",btn3d:"#4c1d95",g3d:"rgba(124,58,237,.22)",s3dBg:"rgba(255,255,255,.28)",s3dBorder:"rgba(124,58,237,.65)",s3dGlow:"rgba(249,115,22,.45)"},
+  {id:"sakura3d",name:"🌸 Sakura Dream 3D",price:200,desc:"Нежные 3D-карточки, розовое сияние и объёмное переливание света.",primary:"#db2777",primary2:"#a855f7",pageBg:"linear-gradient(135deg,#fce7f3,#f5d0fe 50%,#e0e7ff)",blob1:"#f472b6",blob2:"#c084fc",dark:false,extrude:"rgba(190,24,93,.28)",rim:"rgba(236,72,153,.55)",btn3d:"#9d174d",g3d:"rgba(236,72,153,.22)",s3dBg:"rgba(255,241,242,.38)",s3dBorder:"rgba(244,114,182,.75)",s3dGlow:"rgba(236,72,153,.45)"},
+  {id:"nature3d",name:"🌿 Biolume Forest 3D",price:220,desc:"Глубокий тёмный лес с биолюминесцентным изумрудным 3D-свечением.",primary:"#10b981",primary2:"#14b8a6",pageBg:"linear-gradient(135deg,#022c22,#064e3b 50%,#0f172a)",blob1:"#10b981",blob2:"#06b6d4",dark:true,extrude:"rgba(4,120,87,.55)",rim:"rgba(16,185,129,.65)",btn3d:"#065f46",g3d:"rgba(16,185,129,.28)",s3dBg:"rgba(16,185,129,.12)",s3dBorder:"rgba(52,211,153,.65)",s3dGlow:"rgba(16,185,129,.5)"},
+  {id:"cyber3d",name:"🌐 Cyber Grid 3D",price:250,desc:"Неоновая 3D-сетка перспективы в стиле synthwave с голографическим блеском.",primary:"#06b6d4",primary2:"#d946ef",pageBg:"linear-gradient(135deg,#050814,#1a0b2e 55%,#042f2e)",blob1:"#06b6d4",blob2:"#e879f9",dark:true,extrude:"rgba(8,145,178,.55)",rim:"rgba(34,211,238,.8)",btn3d:"#0e7490",g3d:"rgba(34,211,238,.36)",s3dBg:"rgba(6,182,212,.1)",s3dBorder:"rgba(217,70,239,.75)",s3dGlow:"rgba(6,182,212,.55)"},
+  {id:"magma3d",name:"🔥 Magma Forge 3D",price:280,desc:"Обсидиановые 3D-плиты с огненной лавовой сеткой и янтарным отблеском.",primary:"#f97316",primary2:"#ef4444",pageBg:"linear-gradient(135deg,#180905,#3b0a0a 55%,#1c1917)",blob1:"#ef4444",blob2:"#f59e0b",dark:true,extrude:"rgba(154,52,18,.6)",rim:"rgba(249,115,22,.75)",btn3d:"#9a3412",g3d:"rgba(249,115,22,.32)",s3dBg:"rgba(249,115,22,.1)",s3dBorder:"rgba(251,146,60,.7)",s3dGlow:"rgba(239,68,68,.55)"},
+  {id:"space3d",name:"🪐 Cosmic Orbit 3D",price:300,desc:"Космическая 3D-небула, орбитальное кольцо и глубокий эффект погружения.",primary:"#8b5cf6",primary2:"#38bdf8",pageBg:"linear-gradient(135deg,#030712,#1e1b4b 55%,#0c0a2a)",blob1:"#8b5cf6",blob2:"#38bdf8",dark:true,extrude:"rgba(67,56,202,.58)",rim:"rgba(167,139,250,.75)",btn3d:"#4338ca",g3d:"rgba(139,92,246,.3)",s3dBg:"rgba(139,92,246,.1)",s3dBorder:"rgba(167,139,250,.75)",s3dGlow:"rgba(56,189,248,.5)"},
+  {id:"gold3d",name:"💎 Royal Gold 3D",price:350,desc:"Премиальный тёмный мрамор, золотая 3D-сетка и металлический блеск.",primary:"#eab308",primary2:"#f59e0b",pageBg:"linear-gradient(135deg,#09090b,#1c1917 50%,#14211b)",blob1:"#eab308",blob2:"#d97706",dark:true,extrude:"rgba(161,98,7,.6)",rim:"rgba(250,204,21,.75)",btn3d:"#a16207",g3d:"rgba(234,179,8,.3)",s3dBg:"rgba(234,179,8,.1)",s3dBorder:"rgba(250,204,21,.75)",s3dGlow:"rgba(234,179,8,.5)"}
+];
+
+const AVATAR_ITEMS = [
+  ["star","⭐","Звезда",0],
+  ["smile","🙂","Улыбка",0],
+  ["grad","🎓","Студент",0],
+  ["books","📚","Книголюб",0],
+  ["fox","🦊","Лиса",40],
+  ["panda","🐼","Панда",40],
+  ["koala","🐨","Коала",50],
+  ["frog","🐸","Лягушка",50],
+  ["owl","🦉","Мудрая сова",60],
+  ["turtle","🐢","Черепашка",60],
+  ["dolphin","🐬","Дельфин",70],
+  ["butterfly","🦋","Бабочка",70],
+  ["lion","🦁","Лев",80],
+  ["tiger","🐯","Тигр",80],
+  ["wolf","🐺","Волк",90],
+  ["eagle","🦅","Орёл",90],
+  ["shark","🦈","Акула",100],
+  ["peacock","🦚","Павлин",100],
+  ["dragon","🐲","Дракон",120],
+  ["fire_d","🐉","Имперский дракон",150],
+  ["unicorn","🦄","Единорог",150],
+  ["robot","🤖","Робот",100],
+  ["alien","👽","Пришелец",110],
+  ["rocket","🚀","Ракета",120],
+  ["planet","🪐","Сатурн",130],
+  ["astro","🧑‍🚀","Космонавт",140],
+  ["ninja","🥷","Ниндзя",140],
+  ["wizard","🧙","Волшебник",160],
+  ["gamer","🎮","Геймер",90],
+  ["target","🎯","Снайпер",90],
+  ["music","🎧","Меломан",80],
+  ["bolt","⚡","Молния",100],
+  ["flame","🔥","Пламя",110],
+  ["rainbow","🌈","Радуга",120],
+  ["moon","🌙","Полумесяц",100],
+  ["shield","🛡️","Защитник",130],
+  ["trophy","🏆","Чемпион",180],
+  ["gem","💎","Бриллиант",220],
+  ["crown","👑","Корона",250]
+];
+
+const AVATAR_FRAMES = [
+  {id:"none",name:"Без рамки",price:0,desc:"Чистая классическая аватарка"},
+  {id:"indigo",name:"Неоновое Индиго",price:40,desc:"Мягкое сине-фиолетовое свечение"},
+  {id:"emerald",name:"Изумрудная аура",price:60,desc:"Свежий зелёный энергетический обод"},
+  {id:"fire",name:"Огненная аура",price:80,desc:"Пульсирующее пламенное кольцо"},
+  {id:"ice",name:"Кристальный лёд",price:90,desc:"Ледяное неоновое сияние"},
+  {id:"sakura",name:"Сакура",price:90,desc:"Нежно-розовое свечение лепестков"},
+  {id:"gold",name:"Золотая корона",price:120,desc:"Богатая золотая рамка с блеском"},
+  {id:"cyber",name:"Кибер-пульс",price:130,desc:"Неоновый дуэт cyan + magenta"},
+  {id:"cosmic",name:"Космическое кольцо",price:150,desc:"Тёмная туманность с фиолетовым сиянием"},
+  {id:"shadow",name:"Тёмный фантом",price:160,desc:"Глубокий графитовый ореол"},
+  {id:"rainbow",name:"Радужная призма",price:180,desc:"Живое переливающееся 360° кольцо"},
+  {id:"royal",name:"Королевский пурпур",price:200,desc:"Двойная царская рамка пурпур + золото"},
+  {id:"galaxy",name:"Галактика 3D",price:220,desc:"Вращающаяся космическая аура"},
+  {id:"diamond",name:"Бриллиантовый ореол",price:250,desc:"Мерцающий алмазный свет вокруг аватарки"}
+];
+
+let preview3dTimer=null;
+function clearCustomTheme(){
+  const r=document.documentElement.style;
+  ["--primary","--primary-2","--page-bg","--blob1","--blob2","--extrude","--rim","--btn3d","--g3d","--s3d-bg","--s3d-border","--s3d-glow","--tag-bg","--tag-color","--header-bg","--sidebar-bg","--card-bg"].forEach(k=>r.removeProperty(k));
+  document.body.classList.remove("theme-3d",...THEMES_3D.map(t=>"t3d-"+t.id));
+  if(safeGet("le_theme")==="dark")document.body.classList.add("dark");
+  else document.body.classList.remove("dark");
+}
+function applyThemeObj(t,is3d){
+  clearCustomTheme();
+  if(!t)return;
+  const r=document.documentElement.style;
+  r.setProperty("--primary",t.primary);
+  r.setProperty("--primary-2",t.primary2||t.primary);
+  if(t.pageBg)r.setProperty("--page-bg",t.pageBg);
+  if(t.blob1)r.setProperty("--blob1",t.blob1);
+  if(t.blob2)r.setProperty("--blob2",t.blob2);
+  if(t.dark){
+    document.body.classList.add("dark");
+    r.setProperty("--header-bg","rgba(10,14,26,.82)");
+    r.setProperty("--sidebar-bg","rgba(17,24,39,.84)");
+    r.setProperty("--card-bg","rgba(20,27,45,.82)");
+    r.setProperty("--tag-bg","rgba(255,255,255,.12)");
+    r.setProperty("--tag-color",t.primary2||t.primary);
+  } else {
+    document.body.classList.remove("dark");
+    r.setProperty("--header-bg","rgba(255,255,255,.8)");
+    r.setProperty("--sidebar-bg","rgba(255,255,255,.84)");
+    r.setProperty("--card-bg","rgba(255,255,255,.86)");
+    r.setProperty("--tag-bg","rgba(91,92,226,.12)");
+    r.setProperty("--tag-color",t.primary);
+  }
+  if(is3d){
+    document.body.classList.add("theme-3d","t3d-"+t.id);
+    if(t.extrude)r.setProperty("--extrude",t.extrude);
+    if(t.rim)r.setProperty("--rim",t.rim);
+    if(t.btn3d)r.setProperty("--btn3d",t.btn3d);
+    if(t.g3d)r.setProperty("--g3d",t.g3d);
+    if(t.s3dBg)r.setProperty("--s3d-bg",t.s3dBg);
+    if(t.s3dBorder)r.setProperty("--s3d-border",t.s3dBorder);
+    if(t.s3dGlow)r.setProperty("--s3d-glow",t.s3dGlow);
+  }
+}
+function applyTheme(){
+  if(!currentUser){clearCustomTheme();return;}
+  const u=user();
+  if(u.theme3dId){
+    const t3=THEMES_3D.find(x=>x.id===u.theme3dId);
+    if(t3)return applyThemeObj(t3,true);
+  }
+  if(u.themeId){
+    const tc=COLOR_THEMES.find(x=>x.id===u.themeId);
+    if(tc)return applyThemeObj(tc,false);
+  }
+  clearCustomTheme();
+  if(u.theme)document.documentElement.style.setProperty("--primary",u.theme);
+}
+function preview3dTheme(id){
+  const t3=THEMES_3D.find(x=>x.id===id);
+  if(!t3)return;
+  if(preview3dTimer)clearTimeout(preview3dTimer);
+  applyThemeObj(t3,true);
+  toast("👁️ Предпросмотр «"+t3.name+"» на 6 сек!");
+  preview3dTimer=setTimeout(()=>{preview3dTimer=null;applyTheme();},6000);
+}
+// Интерактивный 3D-наклон карточек при движении мыши
+document.addEventListener("pointermove",e=>{
+  if(!document.body.classList.contains("theme-3d"))return;
+  const card=e.target.closest(".card, .level");
+  if(!card)return;
+  const rect=card.getBoundingClientRect();
+  const px=(e.clientX-rect.left)/rect.width-0.5;
+  const py=(e.clientY-rect.top)/rect.height-0.5;
+  card.style.setProperty("--rx",(-py*7).toFixed(2)+"deg");
+  card.style.setProperty("--ry",(px*7).toFixed(2)+"deg");
+});
+document.addEventListener("pointerout",e=>{
+  if(!document.body.classList.contains("theme-3d"))return;
+  const card=e.target.closest(".card, .level");
+  if(card&&!card.contains(e.relatedTarget)){
+    card.style.setProperty("--rx","0deg");
+    card.style.setProperty("--ry","0deg");
+  }
+});
+
+// --- Подключение к существующим функциям ---
+const PG={};
+const _sp=showPage;
+showPage=function(p){
+  if(PG[p]){
+    cleanupGames();
+    stopSpeech();
+    currentPage=p;
+    toggleSidebar(false);
+    highlightSidebar(p);
+    return PG[p]();
+  }
+  _sp(p);
+};
+const _agp=addGamePoints;addGamePoints=function(n){_agp(n);gainXP(n*2);};
+const _ft=finishTest;finishTest=function(...a){const r=_ft.apply(this,a);gainXP(50);return r;};
+const _ap=achievementsPage;achievementsPage=function(){_ap();const u=user(),l=lvl(u.xp||0),nx=20*l*l;$c().insertAdjacentHTML("beforeend",`<h2 style="margin-top:28px">⭐ Уровень аккаунта ${l}: ${ttl(l)}</h2><p class="muted">${u.xp||0} / ${nx} XP до следующего уровня</p><div style="height:10px;background:var(--border);border-radius:9px"><div style="width:${Math.min(100,(u.xp||0)/nx*100)}%;height:10px;background:var(--primary);border-radius:9px"></div></div><h2 style="margin-top:24px">🏆 Награды</h2><div class="grid">${ACH.map(a=>{const got=u.ach&&u.ach[a[0]];return `<div class="card" style="${got?"":"opacity:.5"}"><h3>${a[1]}</h3><p class="muted">${a[2]} · +${a[4]} XP</p>${got?"✅ Получено":"🔒"}</div>`}).join("")}</div>`);};
+const _ea=enterApp;enterApp=function(){const u=user();if(u.banned){alert("Аккаунт заблокирован администратором.");logout();return;}const t=ymd(new Date());u.days=u.days||[];if(!u.days.includes(t))u.days.push(t);u.seen=Date.now();const A=LS("le_ann",[]).filter(a=>a.id>(u.annSeen||0)),T=LS("le_tasks",[]).filter(a=>a.id>(u.tkSeen||0));u.annSeen=u.tkSeen=Date.now();updateUser(u);applyTheme();_ea();A.forEach(a=>toast("📢 "+a.text));T.forEach(a=>toast("📝 Новое задание: "+a.text));checkAch();};
+const _lo=logout;logout=function(){if(preview3dTimer){clearTimeout(preview3dTimer);preview3dTimer=null;}_lo();adm=0;};
+setInterval(()=>{if(currentUser&&currentUser!=="__guest__"&&!document.getElementById("appPage").classList.contains("hidden")){const u=user();u.seen=Date.now();updateUser(u);}},30000);
+
+// --- Общий движок вопросов ---
+const qa=(q,o,x)=>{const s=shuffle(o);return{q,o:s,a:s.indexOf(o[0]),...x};};
+function mkQ(w,P){P=P||gamePool();const o=shuffle([w[1],...shuffle(P.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])]);return{q:"Как переводится «"+w[0]+"»?",o,a:o.indexOf(w[1]),w:w[0]};}
+function qPool(n){const P=gamePool();return shuffle([...LS("le_cq",[]),...shuffle(P).slice(0,n).map(w=>mkQ(w,P))]).slice(0,n);}
+function wrongW(w){if(!w)return;const u=user();u.wrong=u.wrong||{};u.wrong[w]=(u.wrong[w]||0)+1;updateUser(u);}
+function okW(w){const u=user();if(w&&u.wrong&&u.wrong[w]){if(--u.wrong[w]<=0)delete u.wrong[w];updateUser(u);}}
+function runQ(t,qs,mode,cb){
+  if(Q&&Q.iv)clearInterval(Q.iv);
+  if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}
+  Q={t,qs,i:0,c:0,mode,cb,left:60};
+  if(mode==="speed"){
+    const iv=Q.iv=setInterval(()=>{
+      if(!Q||Q.iv!==iv||!gbox()){clearInterval(iv);return;}
+      Q.left--;
+      const e=document.getElementById("qt");
+      if(e)e.textContent=Q.left;
+      if(Q.left<=0)endQ();
+    },1000);
+  }
+  drawQ();
+}
+function drawQ(){
+  if(!Q||!gbox()){if(Q&&Q.iv)clearInterval(Q.iv);Q=null;return;}
+  const q=Q.qs[Q.i];
+  if(!q)return endQ();
+  gbox().innerHTML=`<div class="card"><h2>${Q.t}</h2><p class="muted">Вопрос ${Q.i+1}/${Q.qs.length} · верно: ${Q.c}${Q.mode==="speed"?' · ⏱ <b id="qt">'+Q.left+"</b>":""}</p>${q.pre?`<p class="card">${q.pre}</p>`:""}${q.say?`<button type="button" class="primary" onclick="if(Q&&Q.qs[Q.i])speakText(Q.qs[Q.i].say,'en-US')">🔊 Прослушать</button>`:""}<h3>${esc(q.q)}</h3>${q.o.map((o,i)=>`<button type="button" class="option" onclick="ansQ(${i})">${esc(o)}</button>`).join("")}</div>`;
+  if(q.say){
+    if(speakTimer)clearTimeout(speakTimer);
+    speakTimer=setTimeout(()=>{speakTimer=null;if(Q&&Q.qs[Q.i]===q)speakText(q.say,"en-US");},300);
+  }
+}
+function ansQ(i){
+  if(!Q)return;
+  const q=Q.qs[Q.i];
+  if(!q)return;
+  const ok=i===q.a;
+  snd(ok?800:200,.09);
+  if(ok){Q.c++;okW(q.w);}else{wrongW(q.w);if(Q.mode==="mill")return endQ(1);}
+  Q.i++;
+  drawQ();
+}
+function endQ(lost){
+  if(!Q)return;
+  if(Q.iv)clearInterval(Q.iv);
+  if(speakTimer){clearTimeout(speakTimer);speakTimer=null;}
+  const q=Q;Q=null;
+  const pts=q.c*(q.mode==="mill"?15:5);
+  if(!gbox())return;
+  addGamePoints(pts);
+  const backBtn=q.mode==="plain"
+    ? `<button type="button" class="primary" onclick="gbox().innerHTML=''">Закрыть</button>`
+    : `<button type="button" class="primary" onclick="openGame('${activeGameId||"gMill"}')">Сыграть снова</button> <button type="button" class="secondary" onclick="closeGame()">← Все игры</button>`;
+  gbox().innerHTML=`<div class="card" style="text-align:center"><h2>${lost?"❌ Игра окончена":"🏁 Готово"}</h2><p>Верных ответов: <b>${q.c}</b> · баллы: +${pts}</p><div class="row" style="max-width:360px;margin:0 auto">${backBtn}</div></div>`;
+  if(q.cb)q.cb(q.c);
+}
+
+// --- Расширенные игры ---
+function gMill(){runQ("💰 Millionaire Quiz",qPool(15),"mill");}
+function gSpeed(){runQ("⚡ Speed Challenge",qPool(20),"speed");}
+const SENT=[["I like to read books","Я люблю читать книги"],["She goes to school every day","Она ходит в школу каждый день"],["We are learning English together","Мы вместе учим английский"],["My brother plays football on Sunday","Мой брат играет в футбол в воскресенье"],["They live in a big house","Они живут в большом доме"],["Can you help me please","Можешь мне помочь, пожалуйста"],["The cat is sleeping on the sofa","Кошка спит на диване"],["He drinks coffee in the morning","Он пьёт кофе утром"]];
+function gSent(){const s=rnd(SENT);sb={s,bank:shuffle(s[0].split(" ").map((w,i)=>[w,i])),ans:[]};dSent();}
+function dSent(){
+  if(!sb||!gbox())return;
+  gbox().innerHTML=`<div class="card"><h2>🧩 Sentence Builder</h2><p class="muted">Перевод: <strong>${esc(sb.s[1])}</strong></p><div style="min-height:52px;border:2px dashed var(--border);border-radius:12px;padding:10px;margin:10px 0">${sb.ans.length?sb.ans.map((t,k)=>`<button type="button" class="primary" style="margin:3px" onclick="sbU(${k})">${esc(t[0])}</button>`).join(""):'<span class="muted">Нажимай на слова ниже, чтобы собрать предложение…</span>'}</div><div>${sb.bank.map((t,k)=>`<button type="button" class="secondary" style="margin:3px" onclick="sbA(${k})">${esc(t[0])}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button type="button" class="primary" onclick="sbC()">Проверить</button><button type="button" class="secondary" onclick="gSent()">Другое предложение</button></div></div>`;
+}
+function sbA(k){if(!sb)return;sb.ans.push(sb.bank.splice(k,1)[0]);dSent();}
+function sbU(k){if(!sb)return;sb.bank.push(sb.ans.splice(k,1)[0]);dSent();}
+function sbC(){if(!sb)return;if(sb.ans.map(t=>t[0]).join(" ")===sb.s[0]){snd(800,.14);addGamePoints(10);toast("✅ Верно! +10 баллов");gSent();}else{snd(200,.12);toast("❌ Порядок слов неверный. Попробуй ещё");}}
+
+function gBattle(){wb={P:shuffle(gamePool()).slice(0,10),i:0,me:0,bot:0,locked:false};dBattle();}
+function dBattle(){
+  if(!wb||!gbox())return;
+  if(wb.i>=10){
+    const w=wb.me>wb.bot;
+    if(w)addGamePoints(25);
+    const res={me:wb.me,bot:wb.bot};
+    wb=null;
+    gbox().innerHTML=`<div class="card" style="text-align:center"><h2>⚔️ Word Battle</h2><p style="font-size:20px">Ты <b>${res.me}</b> : <b>${res.bot}</b> Бот</p><h3>${w?"🏆 Победа! +25 баллов":res.me===res.bot?"🤝 Ничья":"😔 Поражение"}</h3><div class="row" style="max-width:340px;margin:0 auto"><button type="button" class="primary" onclick="gBattle()">Реванш</button><button type="button" class="secondary" onclick="closeGame()">← Все игры</button></div></div>`;
+    return;
+  }
+  const pool=gamePool(),w=wb.P[wb.i];
+  wb.o=shuffle([w[1],...shuffle(pool.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])]);
+  wb.locked=false;
+  gbox().innerHTML=`<div class="card"><span class="tag">Раунд ${wb.i+1}/10 · Ты ${wb.me} : ${wb.bot} Бот</span><h2 style="margin:12px 0">${esc(w[0])}</h2>${wb.o.map((x,k)=>`<button type="button" class="option" onclick="wbA(${k},this)">${esc(x)}</button>`).join("")}<p id="wbMsg" class="muted"></p></div>`;
+}
+function wbA(k,btn){
+  if(!wb||wb.locked||!gbox())return;
+  wb.locked=true;
+  const w=wb.P[wb.i];
+  const ok=wb.o[k]===w[1];
+  const botOk=Math.random()<0.6;
+  if(ok){wb.me++;snd(800,.1);}else{wrongW(w[0]);snd(220,.12);}
+  if(botOk)wb.bot++;
+  btn.classList.add(ok?"correct":"wrong");
+  if(!ok){
+    const rightIdx=wb.o.indexOf(w[1]);
+    const btns=gbox().querySelectorAll(".option");
+    if(btns[rightIdx])btns[rightIdx].classList.add("correct");
+  }
+  const msg=document.getElementById("wbMsg");
+  if(msg)msg.textContent=(ok?"✅ Ты угадал!":"❌ Правильно: "+w[1])+" · Бот "+(botOk?"тоже угадал":"ошибся");
+  wb.i++;
+  wbTimer=setTimeout(()=>{wbTimer=null;dBattle();},750);
+}
+
+function gMem(){const W=shuffle(gamePool()).slice(0,6);mc={c:shuffle(W.flatMap((w,i)=>[{t:w[0],id:i},{t:w[1],id:i}])),sel:[],m:0,mv:0,busy:false};dMem();}
+function dMem(){
+  if(!mc||!gbox())return;
+  const done=mc.m>=6;
+  gbox().innerHTML=`<div class="card"><h2>🃏 Memory Cards</h2><p class="muted">Ходов: ${mc.mv} · Пар: ${mc.m}/6</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px">${mc.c.map((c,k)=>`<button type="button" class="${c.open||c.done?"primary":"secondary"}" style="min-height:68px;padding:8px;font-size:14px" ${c.done?"disabled":""} onclick="mF(${k})">${c.open||c.done?esc(c.t):"?"}</button>`).join("")}</div>
+  ${done?`<div style="text-align:center;margin-top:16px"><h3>🎉 Все пары найдены за ${mc.mv} ходов! +20 баллов</h3><div class="row" style="max-width:340px;margin:0 auto"><button type="button" class="primary" onclick="gMem()">Сыграть снова</button><button type="button" class="secondary" onclick="closeGame()">← Все игры</button></div></div>`:""}</div>`;
+}
+function mF(k){
+  if(!mc||mc.busy||!gbox())return;
+  const c=mc.c[k];
+  if(!c||c.open||c.done||mc.sel.length>1)return;
+  c.open=1;mc.sel.push(c);
+  if(mc.sel.length===2){
+    mc.mv++;
+    const[a,b]=mc.sel;
+    if(a.id===b.id){
+      a.done=b.done=1;a.open=b.open=0;mc.sel=[];mc.m++;snd(800,.12);
+      if(mc.m===6){addGamePoints(20);toast("🎉 Все пары! +20 баллов");}
+    } else {
+      mc.busy=true;
+      snd(240,.08);
+      mcTimer=setTimeout(()=>{
+        mcTimer=null;
+        if(!mc)return;
+        a.open=b.open=0;mc.sel=[];mc.busy=false;dMem();
+      },750);
+    }
+  }
+  dMem();
+}
+
+const RID=[["I have keys but no locks. What am I?","keyboard"],["What has hands but cannot clap?","clock"],["What gets wetter the more it dries?","towel"],["What can you catch but not throw?","cold"],["What goes up but never comes down?","age"],["I speak without a mouth. What am I?","echo"],["What has a neck but no head?","bottle"]];
+function gEscape(){er={r:shuffle(RID).slice(0,4),i:0};dEsc();}
+function dEsc(){
+  if(!er||!gbox())return;
+  if(er.i>=4){
+    addGamePoints(30);
+    er=null;
+    gbox().innerHTML=`<div class="card" style="text-align:center"><h2>🔓 Ты выбрался из комнаты!</h2><p>+30 баллов</p><div class="row" style="max-width:340px;margin:0 auto"><button type="button" class="primary" onclick="gEscape()">Ещё раз</button><button type="button" class="secondary" onclick="closeGame()">← Все игры</button></div></div>`;
+    return;
+  }
+  const r=er.r[er.i];
+  gbox().innerHTML=`<div class="card"><h2>🚪 Escape Room</h2><p>Дверь ${er.i+1}/4 · ${"🔓".repeat(er.i)}${"🔒".repeat(4-er.i)}</p><h3>${esc(r[0])}</h3><input id="erA" placeholder="Answer in English" style="${IS};max-width:340px" onkeydown="if(event.key==='Enter')erC()"> <div class="row" style="max-width:360px"><button type="button" class="primary" onclick="erC()">Открыть</button><button type="button" class="secondary" onclick="toast('💡 Начинается на «${r[1][0]}» (${r[1].length} букв)')">Подсказка</button></div></div>`;
+  document.getElementById("erA")?.focus();
+}
+function erC(){
+  if(!er)return;
+  const val=(document.getElementById("erA")?.value||"").trim().toLowerCase();
+  if(val===er.r[er.i][1]){snd(800,.14);er.i++;dEsc();}
+  else{snd(200,.12);toast("❌ Не подходит, попробуй ещё!");}
+}
+
+// --- Обучение ---
+const HUB=[["speaking","🎤 Speaking Coach","Диалог на английском с подсказками по ошибкам"],["listening","🎧 Listening","Слушай фразы и отвечай на вопросы"],["writing","✍️ Writing","Напиши текст — проверка типичных ошибок"],["grammar","📚 Grammar Academy","Уроки грамматики с тестами"],["pron","🗣️ Pronunciation","Проверка произношения слов"],["reading","📖 Reading Tests","Тексты с вопросами"],["daily","📝 Daily Lessons","Новый урок каждый день"],["revision","🔄 Smart Revision","Повтори слова, в которых ошибаешься"],["leaders","🌍 Таблица лидеров","Рейтинг учеников"],["chat","💬 Чат","Общение между учениками"],["teacher","👨‍🏫 Кабинет преподавателя","Задания и прогресс учеников"],["calendar","📅 Календарь","Дни твоей учёбы"],["notif","🔔 Уведомления","Объявления и задания"],["shop","🎨 Магазин XP","Темы и аватары за XP"],["backup","💾 Резервная копия","Сохранить и восстановить прогресс"]];
+PG.more=function(){const u=user(),l=lvl(u.xp||0);$c().innerHTML=`<h1>🚀 Больше возможностей</h1><p class="muted">Уровень аккаунта ${l} · ${ttl(l)} · ${u.xp||0} XP</p><div class="grid">${HUB.map(h=>`<div class="card"><h2>${h[1]}</h2><p>${h[2]}</p><button class="primary" onclick="showPage('${h[0]}')">Открыть</button></div>`).join("")}</div>`;};
+const GR=[[/\bi\b/,"Местоимение I пишется с большой буквы"],[/\b(he|she|it) (go|have|do|like|play|want|live|read|work)\b/i,"После he/she/it глагол получает -s: goes, has, does, likes…"],[/\b(dont|doesnt|cant|isnt|im|ive|didnt)\b/i,"Пропущен апостроф: don't, can't, I'm…"],[/\bi am agree\b/i,"Правильно: I agree"],[/\bmore (better|easier|bigger)\b/i,"Не используйте more с формами better/easier/bigger"],[/\ba (apple|orange|egg|hour|umbrella|idea|animal|elephant|ice|old|open)\b/i,"Перед гласным звуком нужен an: an apple"],[/\b(he|she|it) don't\b/i,"С he/she/it нужно doesn't"],[/\bpeoples\b/i,"People уже множественное число"],[/\bI (is|are)\b/,"С I нужно am: I am"],[/ {2,}/,"Двойной пробел"]];
+function gramCheck(t){const e=GR.filter(r=>r[0].test(t)).map(r=>r[1]);if(t&&!/^[A-Z]/.test(t))e.push("Предложение начинается с заглавной буквы");if(t&&!/[.!?]["']?$/.test(t))e.push("В конце нужен знак препинания");return e;}
+const GL=[{t:"To be: am / is / are",h:"I <b>am</b>, he/she/it <b>is</b>, we/you/they <b>are</b>. Отрицание: I am not, he is not (isn't). Вопрос: Is she a teacher?",q:[qa("She ___ a teacher.",["is","am","are"]),qa("They ___ at home.",["are","is","am"])]},{t:"Present Simple",h:"Привычки и факты. I/you/we/they + глагол; he/she/it + глагол с <b>-s</b> (plays). Вопрос: Do/Does + глагол. Отрицание: don't/doesn't + глагол.",q:[qa("He ___ football every day.",["plays","play","playing"]),qa("Do you ___ coffee?",["like","likes","liking"])]},{t:"Артикли a / an / the",h:"<b>a</b> — перед согласным звуком (a book), <b>an</b> — перед гласным (an apple), <b>the</b> — когда предмет уже известен или единственный (the sun).",q:[qa("I have ___ apple.",["an","a","the"]),qa("___ sun is hot.",["The","A","An"])]},{t:"Past Simple",h:"Прошедшее время: правильные глаголы + <b>-ed</b> (played), неправильные — особая форма (go → went, write → wrote, see → saw).",q:[qa("Yesterday I ___ to school.",["went","go","goed"]),qa("She ___ a letter last week.",["wrote","writed","write"])]},{t:"Множественное число",h:"Обычно + <b>-s</b> (cats), после s/x/ch/sh + <b>-es</b> (boxes). Исключения: child → children, man → men, foot → feet.",q:[qa("Two ___ are in the room.",["children","childs","childrens"]),qa("I see three ___.",["boxes","boxs","boxies"])]}];
+PG.grammar=function(){$c().innerHTML=`<h1>📚 Grammar Academy</h1><div class="grid">${GL.map((l,i)=>`<div class="card"><h3>${l.t}</h3><p class="muted">${(user().gl||{})[i]?"✅ Пройден":"+20 XP за безошибочный тест"}</p><button class="primary" onclick="glOpen(${i})">Открыть урок</button></div>`).join("")}</div><div id="gameBox"></div>`;};
+function glOpen(i){const l=GL[i];gbox().innerHTML=`<div class="card"><h2>${l.t}</h2><p>${l.h}</p><button class="primary" onclick="glQ(${i})">Пройти тест</button></div>`;gbox().scrollIntoView({behavior:"smooth"});}
+function glQ(i){runQ(GL[i].t,GL[i].q,"plain",c=>{const u=user();u.gl=u.gl||{};if(c==GL[i].q.length&&!u.gl[i]){u.gl[i]=1;updateUser(u);gainXP(20);}});}
+const LIS=[["She is reading a book in the garden.","Where is she reading?",["in the garden","in the kitchen","at school"]],["We usually have dinner at seven o'clock.","When do they have dinner?",["at seven","at nine","at five"]],["My brother has a red bicycle.","What colour is the bicycle?",["red","blue","green"]],["The train to London leaves at half past eight.","Where does the train go?",["to London","to Paris","to Rome"]]];
+PG.listening=function(){$c().innerHTML=`<h1>🎧 Listening</h1><p class="muted">Слушай фразу (кнопка 🔊) и отвечай на вопрос.</p><button class="primary" onclick="lisGo()">Начать</button><div id="gameBox"></div>`;};
+function lisGo(){runQ("🎧 Listening",LIS.map(x=>qa(x[1],x[2],{say:x[0]})),"plain");}
+const RD=[["Tom lives in a small house near the sea. Every morning he wakes up at six and walks along the beach with his dog, Max. After that he eats breakfast and goes to work at a local bakery.",[["Where does Tom live?",["near the sea","in the mountains","in a big city"]],["Who walks with him?",["his dog Max","his sister","his friend"]],["Where does he work?",["at a bakery","at a school","at a hospital"]]]],["Anna is learning English because she wants to travel to London next summer. She studies for thirty minutes every evening and practises speaking with her friend Kate on weekends.",[["Why does Anna learn English?",["to travel to London","to find a job","to move to Paris"]],["How long does she study?",["thirty minutes","ten minutes","one hour"]],["When does she speak with Kate?",["on weekends","in the mornings","on Monday"]]]],["The library opens at nine o'clock and closes at six. On Saturdays it closes at two. Students can borrow up to five books for two weeks.",[["When does the library close on Saturday?",["at two","at six","at nine"]],["How many books can students borrow?",["five","two","ten"]]]]];
+PG.reading=function(){$c().innerHTML=`<h1>📖 Reading Tests</h1><p class="muted">3 коротких текста с вопросами на понимание.</p><button class="primary" onclick="rdGo()">Начать</button><div id="gameBox"></div>`;};
+function rdGo(){runQ("📖 Reading",RD.flatMap(r=>r[1].map(x=>qa(x[0],x[1],{pre:r[0]}))),"plain");}
+let spk;const SQ=["Hello! What is your name?","Where do you live?","What do you like to do in your free time?","Tell me about your family.","What did you do yesterday?","What are your plans for the weekend?","Why do you learn English?"];
+PG.speaking=function(){spk={i:0,m:[["bot",SQ[0]]]};dSpeak();speakText(SQ[0],"en-US");};
+function dSpeak(){$c().innerHTML=`<h1>🎤 Speaking Coach</h1><p class="muted">Отвечай по-английски текстом или голосом. Тренер ищет типичные ошибки (это офлайн-тренер, не настоящий ИИ).</p><div class="card" style="max-height:340px;overflow:auto">${spk.m.map(x=>`<p><b>${x[0]=="bot"?"🤖":"🧑"}</b> ${x[1]}</p>`).join("")}</div><p><input id="spI" style="${IS};max-width:420px" placeholder="Your answer" onkeydown="if(event.key==='Enter')spS()"> <button class="primary" onclick="spS()">Отправить</button> <button class="secondary" onclick="mic(t=>{document.getElementById('spI').value=t})">🎤</button></p>`;}
+function spS(){const t=document.getElementById("spI").value.trim();if(!t)return;const e=gramCheck(t);spk.m.push(["me",esc(t)],["bot",e.length?"💡 "+e.join("; "):"✅ Great!"]);spk.i=(spk.i+1)%SQ.length;spk.m.push(["bot",SQ[spk.i]]);gainXP(3);dSpeak();speakText(SQ[spk.i],"en-US");}
+PG.writing=function(){$c().innerHTML=`<h1>✍️ Writing</h1><p class="muted">Напиши текст от 30 слов. Проверка базовая — по типичным ошибкам. Без ошибок: +15 XP.</p><textarea id="wrT" rows="8" style="${IS}"></textarea><p><button class="primary" onclick="wrC()">Проверить</button></p><div id="wrR"></div>`;};
+function wrC(){const t=document.getElementById("wrT").value.trim(),n=t?t.split(/\s+/).length:0,e=gramCheck(t);document.getElementById("wrR").innerHTML=`<div class="card"><p>Слов: <b>${n}</b></p>${e.length?"<ul>"+e.map(x=>"<li>"+x+"</li>").join("")+"</ul>":"<p>✅ Типичных ошибок не найдено.</p>"}</div>`;if(n>=30&&!e.length)gainXP(15);}
+let pw;PG.pron=function(){pw=rnd(gamePool());$c().innerHTML=`<h1>🗣️ Pronunciation</h1><div class="card"><h2>${pw[0]}</h2><p class="muted">${esc(pw[1])}</p><button class="secondary" onclick="speakText(pw[0],'en-US')">🔊 Слушать</button> <button class="primary" onclick="mic(pnC)">🎤 Произнести</button> <button class="secondary" onclick="PG.pron()">Другое слово</button><p id="pnR"></p></div>`;};
+function pnC(t){const ok=t.toLowerCase().replace(/[^a-z]/g,"")===pw[0];document.getElementById("pnR").innerHTML=ok?"✅ Отлично!":"Я услышал: <b>"+esc(t)+"</b>";if(ok){gainXP(5);snd(800);}else wrongW(pw[0]);}
+let DW,DT;PG.daily=function(){const P=gamePool();DT=ymd(new Date());let h=0;for(const ch of DT)h=(h*31+ch.charCodeAt(0))%100003;DW=[0,1,2,3,4].map(i=>P[(h+i*7)%P.length]);const u=user();$c().innerHTML=`<h1>📝 Урок дня</h1><p class="muted">${DT} · ${u.dailyDone===DT?"✅ Выполнено":"+30 XP за прохождение"}</p><div class="grid">${DW.map(w=>`<div class="card"><h3>${w[0]}</h3><p>${esc(w[1])}</p><button class="secondary" onclick="speakText('${w[0]}','en-US')">🔊</button></div>`).join("")}</div><p><button class="primary" onclick="dailyQ()">Начать тест</button></p><div id="gameBox"></div>`;};
+function dailyQ(){runQ("Тест дня",DW.map(w=>mkQ(w)),"plain",()=>{const u=user();if(u.dailyDone!==DT){u.dailyDone=DT;updateUser(u);gainXP(30);}});}
+PG.revision=function(){const u=user(),W=Object.entries(u.wrong||{}),P=gamePool();$c().innerHTML=`<h1>🔄 Smart Revision</h1><p class="muted">Слова, в которых ты ошибался в новых играх и тестах. Верный ответ уменьшает счётчик ошибок.</p>`+(W.length?tb(["Слово","Перевод","Ошибок"],W.map(([w,c])=>[w,esc((P.find(x=>x[0]===w)||[0,"—"])[1]),c]))+`<p><button class="primary" onclick="revQ()">Повторить</button></p>`:"<p>🎉 Пока нет слов для повторения.</p>")+`<div id="gameBox"></div>`;};
+function revQ(){const P=gamePool(),ws=Object.keys(user().wrong||{}).map(w=>P.find(x=>x[0]===w)).filter(Boolean);runQ("Повторение",shuffle(ws).slice(0,10).map(w=>mkQ(w,P)),"plain");}
+
+// --- Социальное и сервис ---
+PG.leaders=function(){const E=Object.values(getUsers()).sort((a,b)=>(b.xp||0)-(a.xp||0));$c().innerHTML=`<h1>🌍 Таблица лидеров</h1><p class="muted">Все аккаунты на этом устройстве. Для общего рейтинга с разных устройств нужен сервер.</p>`+tb(["#","Ученик","Уровень","XP","🔥"],E.map((u,i)=>[["🥇","🥈","🥉"][i]||i+1,`<span style="display:inline-flex;align-items:center;gap:8px">${avatarHtml(u,"sm")}<span>${esc(u.name)}</span></span>`,lvl(u.xp||0)+" · "+ttl(lvl(u.xp||0)),u.xp||0,u.streak||0]));};
+PG.chat=function(){const m=LS("le_chat",[]).slice(-50);$c().innerHTML=`<h1>💬 Чат учеников</h1><p class="muted">Сообщения видят все аккаунты на этом устройстве.</p><div class="card" style="max-height:340px;overflow:auto">${m.map(x=>`<p><b>${esc(x.n)}</b> <span class="muted">${esc(x.d)}</span><br>${esc(x.t)}</p>`).join("")||"Пока пусто"}</div><p><input id="chI" style="${IS};max-width:420px" placeholder="Сообщение" onkeydown="if(event.key==='Enter')chS()"> <button class="primary" onclick="chS()">Отправить</button></p>`;};
+function chS(){const t=document.getElementById("chI").value.trim().slice(0,300);if(!t)return;const m=LS("le_chat",[]);m.push({n:user().name,t,d:new Date().toLocaleTimeString().slice(0,5)});SV("le_chat",m.slice(-200));PG.chat();}
+PG.notif=function(){const A=LS("le_ann",[]),T=LS("le_tasks",[]);$c().innerHTML=`<h1>🔔 Уведомления</h1><h2>📢 Объявления</h2>${A.slice().reverse().map(a=>`<div class="card"><p>${esc(a.text)}</p><span class="muted">${esc(a.d)}</span></div>`).join("")||"<p class='muted'>Нет объявлений</p>"}<h2>📝 Задания от преподавателя</h2>${T.slice().reverse().map(a=>`<div class="card"><p>${esc(a.text)}</p><span class="muted">Срок: ${esc(a.due||"—")}</span></div>`).join("")||"<p class='muted'>Нет заданий</p>"}`;};
+PG.calendar=function(){const u=user(),d=new Date(),y=d.getFullYear(),m=d.getMonth(),n=new Date(y,m+1,0).getDate(),f=(new Date(y,m,1).getDay()+6)%7,days=u.days||[];let c="";for(let i=0;i<f;i++)c+="<div></div>";for(let i=1;i<=n;i++){const a=days.includes(ymd(new Date(y,m,i)));c+=`<div style="padding:10px 4px;text-align:center;border-radius:10px;background:${a?"var(--primary)":"var(--card)"};color:${a?"#fff":"inherit"};border:${i==d.getDate()?"2px solid var(--primary)":"1px solid var(--border)"}">${i}${a?" ✅":""}</div>`;}const T=LS("le_tasks",[]).filter(t=>t.due);$c().innerHTML=`<h1>📅 Календарь обучения</h1><p class="muted">${d.toLocaleString("ru",{month:"long",year:"numeric"})} · дней учёбы всего: ${days.length}</p><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<b style="text-align:center">${x}</b>`).join("")}${c}</div>${T.length?"<h2>Сроки заданий</h2>"+tb(["Срок","Задание"],T.map(t=>[esc(t.due),esc(t.text)])):""}`;};
+let shopTab="themes";
+function getOwnedSet(u){
+  u.ownedIds=u.ownedIds||[];
+  return new Set(u.ownedIds);
+}
+PG.shop=function(tab){
+  if(tab)shopTab=tab;
+  const u=user(),av=(u.xp||0)-(u.spent||0),owned=getOwnedSet(u);
+  const tabs=[
+    ["themes","🎨 Темы ("+COLOR_THEMES.length+")"],
+    ["themes3d","🧊 3D-темы ("+THEMES_3D.length+")"],
+    ["avatars","😎 Аватарки ("+AVATAR_ITEMS.length+")"],
+    ["frames","🖼️ Темы аватарок ("+AVATAR_FRAMES.length+")"]
+  ];
+  let body="";
+  if(shopTab==="themes"){
+    body=`<div class="grid">${COLOR_THEMES.map(t=>{
+      const own=!t.price||owned.has("th:"+t.id);
+      const active=!u.theme3dId && (u.themeId||"indigo")===t.id;
+      return `<div class="card shop-card">
+        <div>
+          <div class="theme-preview" style="background:${t.pageBg}">
+            <span style="background:${t.primary};padding:6px 14px;border-radius:10px">${t.dark?"🌙":"☀️"} ${esc(t.name)}</span>
+          </div>
+          <h3 style="margin:0 0 4px">${esc(t.name)}</h3>
+          <p class="muted" style="margin:0 0 10px">${own?"В наличии":t.price+" XP"}${t.dark?" · Тёмная":""}</p>
+        </div>
+        <button type="button" class="${active?"secondary":"primary"} shop-card-actions" style="width:100%" onclick="buyTheme('${t.id}',false)">${active?"✓ Применено":own?"Применить":"Купить за "+t.price+" XP"}</button>
+      </div>`;
+    }).join("")}</div>`;
+  } else if(shopTab==="themes3d"){
+    body=`<p class="muted">Объёмные 3D-темы включают перспективу, наклон карточек за курсором, 3D-кнопки и анимированный объёмный фон! Нажми «👁️ Предпросмотр», чтобы оценить эффект перед покупкой.</p>
+    <div class="grid">${THEMES_3D.map(t=>{
+      const own=!t.price||owned.has("t3:"+t.id);
+      const active=u.theme3dId===t.id;
+      return `<div class="card shop-card">
+        <div>
+          <div class="theme-preview is3d" style="background:${t.pageBg}">
+            <span style="background:linear-gradient(135deg,${t.primary},${t.primary2});padding:7px 14px;border-radius:10px;box-shadow:0 4px 0 ${t.btn3d}">3D</span>
+          </div>
+          <h3 style="margin:0 0 4px">${esc(t.name)}</h3>
+          <p class="muted" style="margin:0 0 8px;font-size:13px">${esc(t.desc)}</p>
+        </div>
+        <div class="shop-card-actions">
+          <p style="margin:0 0 10px;font-weight:700">${own?"✅ Доступно":t.price+" XP"}</p>
+          <div class="row">
+            <button type="button" class="${active?"secondary":"primary"}" onclick="buyTheme('${t.id}',true)">${active?"✓ Включено":own?"Включить":"Купить"}</button>
+            <button type="button" class="secondary" style="flex:0 0 auto" onclick="preview3dTheme('${t.id}')" title="Предпросмотр 6 секунд">👁️</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("")}</div>`;
+  } else if(shopTab==="avatars"){
+    body=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">${AVATAR_ITEMS.map(([id,emo,name,price])=>{
+      const own=!price||owned.has("av:"+id);
+      const active=(u.avatar||"⭐")===emo;
+      const frameCls=u.avFrame&&u.avFrame!=="none"?"avf-"+u.avFrame:"";
+      return `<div class="card shop-card" style="text-align:center">
+        <div>
+          <div style="display:flex;justify-content:center;margin-bottom:10px"><span class="avatar-badge lg ${frameCls}">${emo}</span></div>
+          <div style="font-weight:700">${esc(name)}</div>
+          <p class="muted" style="margin:4px 0 10px">${own?"В наличии":price+" XP"}</p>
+        </div>
+        <button type="button" class="${active?"secondary":"primary"} shop-card-actions" style="width:100%" onclick="buyAvatar('${id}')">${active?"✓ Выбрано":own?"Надеть":"Купить"}</button>
+      </div>`;
+    }).join("")}</div>`;
+  } else if(shopTab==="frames"){
+    body=`<p class="muted">Выбери красивую тему/рамку вокруг своей аватарки — она будет видна в шапке, в боковом меню и в таблице лидеров!</p>
+    <div class="grid">${AVATAR_FRAMES.map(f=>{
+      const own=!f.price||owned.has("fr:"+f.id);
+      const active=(u.avFrame||"none")===f.id;
+      return `<div class="card shop-card" style="text-align:center">
+        <div>
+          <div style="display:flex;justify-content:center;margin-bottom:10px"><span class="avatar-badge lg ${f.id!=="none"?"avf-"+f.id:""}">${esc(u.avatar||"⭐")}</span></div>
+          <h3 style="margin:0 0 4px">${esc(f.name)}</h3>
+          <p class="muted" style="margin:0 0 8px;font-size:13px">${esc(f.desc)}</p>
+        </div>
+        <div class="shop-card-actions">
+          <p style="margin:0 0 10px;font-weight:700">${own?"✅ Доступно":f.price+" XP"}</p>
+          <button type="button" class="${active?"secondary":"primary"}" style="width:100%" onclick="buyFrame('${f.id}')">${active?"✓ Активно":own?"Применить":"Купить за "+f.price+" XP"}</button>
+        </div>
+      </div>`;
+    }).join("")}</div>`;
+  }
+  $c().innerHTML=`<h1>🎨 Магазин тем, 3D и аватарок</h1>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px">${avatarHtml(u,"lg")}<div><div style="font-weight:700;font-size:18px">Доступно: 💎 ${av} XP</div><div class="muted">Зарабатывай XP в играх, тестах, уроке дня и за достижения!</div></div></div>
+      ${(u.themeId||u.theme3dId)?`<button type="button" class="secondary" onclick="resetTheme()">Сбросить тему</button>`:""}
+    </div>
+    <div class="shop-tabs">${tabs.map(([id,lbl])=>`<button type="button" class="${shopTab===id?"primary":"secondary"}" onclick="PG.shop('${id}')">${lbl}</button>`).join("")}</div>
+    ${body}`;
+};
+function spendAndOwn(u,key,price){
+  u.ownedIds=u.ownedIds||[];
+  if(!price||u.ownedIds.includes(key))return true;
+  if((u.xp||0)-(u.spent||0)<price){
+    toast("Недостаточно XP! Нужно ещё "+(price-((u.xp||0)-(u.spent||0)))+" XP");
+    return false;
+  }
+  u.spent=(u.spent||0)+price;
+  u.ownedIds.push(key);
+  snd(880,.16);
+  return true;
+}
+function buyTheme(id,is3d){
+  const list=is3d?THEMES_3D:COLOR_THEMES;
+  const t=list.find(x=>x.id===id);
+  if(!t)return;
+  const u=user();
+  if(!spendAndOwn(u,(is3d?"t3:":"th:")+t.id,t.price))return;
+  if(preview3dTimer){clearTimeout(preview3dTimer);preview3dTimer=null;}
+  if(is3d){u.theme3dId=t.id;u.themeId=null;}
+  else{u.themeId=t.id;u.theme3dId=null;}
+  u.theme=t.primary;
+  updateUser(u);
+  applyTheme();
+  renderAccount();
+  toast((is3d?"🧊 3D-тема «":"🎨 Тема «")+t.name+"» применена!");
+  PG.shop();
+}
+function resetTheme(){
+  const u=user();
+  u.themeId=null;u.theme3dId=null;u.theme="";
+  updateUser(u);
+  clearCustomTheme();
+  renderAccount();
+  PG.shop();
+}
+function buyAvatar(id){
+  const item=AVATAR_ITEMS.find(x=>x[0]===id);
+  if(!item)return;
+  const u=user();
+  if(!spendAndOwn(u,"av:"+id,item[3]))return;
+  u.avatar=item[1];
+  updateUser(u);
+  renderAccount();
+  toast("😎 Аватарка "+item[1]+" установлена!");
+  PG.shop();
+}
+function buyFrame(id){
+  const f=AVATAR_FRAMES.find(x=>x.id===id);
+  if(!f)return;
+  const u=user();
+  if(!spendAndOwn(u,"fr:"+f.id,f.price))return;
+  u.avFrame=f.id;
+  updateUser(u);
+  renderAccount();
+  toast("🖼️ Тема аватарки «"+f.name+"» установлена!");
+  PG.shop();
+}
+PG.backup=function(){$c().innerHTML=`<h1>💾 Резервная копия</h1><p>Сохрани прогресс (XP, слова, достижения) в файл и восстанови его на любом устройстве.</p><button class="primary" onclick="bkExp()">⬇️ Скачать копию</button> <label class="secondary" style="display:inline-block;padding:12px 16px;border-radius:10px;cursor:pointer">⬆️ Восстановить из файла<input type="file" accept=".json" hidden onchange="bkImp(event)"></label>`;};
+function bkExp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(user())],{type:"application/json"}));a.download="level-english-backup.json";a.click();}
+function bkImp(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=="object")throw 0;updateUser({...user(),...d,banned:user().banned});applyTheme();renderAccount();toast("✅ Прогресс восстановлен");}catch(x){toast("❌ Неверный файл");}};r.readAsText(f);}
+
+// --- Админ-панель и кабинет преподавателя ---
+let adm=0,atab="users";
+function needAdm(){if(adm)return 1;const p=prompt("Пароль администратора:");if(p!==ADMIN_PASS){toast("⛔ Неверный пароль");showPage("home");return 0;}adm=1;return 1;}
+PG.admin=function(){if(needAdm())admP("users");};
+PG.teacher=function(){if(needAdm())admP("tasks");};
+function admP(t){atab=t||atab;const US=getUsers(),E=Object.entries(US).filter(e=>e[0]!=="__guest__"),now=Date.now();
+ const tabs=[["users","👥 Users"],["online","🟢 Online"],["stat","📊 Statistics"],["top","🏆 Top"],["prog","📚 Progress"],["ban","🚫 Ban"],["ann","📢 Announcements"],["tests","📝 Tests"],["games","🎮 Games"],["tasks","👨‍🏫 Задания"]];
+ const prog=()=>tb(["Ученик","Уровень англ.","XP","Тестов","Слов","🔥"],E.map(([k,u])=>[esc(u.name),u.level||"A1",u.xp||0,Object.values(u.completed||{}).filter(Boolean).length,(u.words||[]).length,u.streak||0]));
+ let b="";
+ if(atab==="users")b=`<p>Зарегистрировано: <b>${E.length}</b></p>`+tb(["Имя","Email","Уровень"],E.map(([k,u])=>[esc(u.name),esc(k),u.level||"A1"]));
+ if(atab==="online"){const on=E.filter(e=>e[1].seen>now-60000);b=`<p>Онлайн сейчас: <b>${on.length}</b> <span class="muted">(считается по этому устройству)</span></p>`+tb(["Имя"],on.map(([k,u])=>[esc(u.name)]));}
+ if(atab==="stat"){const s=f=>E.reduce((a,[k,u])=>a+f(u),0);b=tb(["Показатель","Значение"],[["Пользователей",E.length],["Всего XP",s(u=>u.xp||0)],["Игровых баллов",s(u=>u.gamePoints||0)],["Сохранено слов",s(u=>(u.words||[]).length)],["Пройдено тестов",s(u=>Object.values(u.completed||{}).filter(Boolean).length)],["Сообщений в чате",LS("le_chat",[]).length]]);}
+ if(atab==="top")b=tb(["#","Ученик","XP"],[...E].sort((a,c)=>(c[1].xp||0)-(a[1].xp||0)).slice(0,10).map(([k,u],i)=>[i+1,esc(u.name),u.xp||0]));
+ if(atab==="prog")b=prog();
+ if(atab==="ban"){const keys=Object.keys(US);b=tb(["Имя","Email","Статус",""],keys.map((k,i)=>k==="__guest__"?null:[esc(US[k].name),esc(k),US[k].banned?"🚫 заблокирован":"активен",`<button class="secondary" onclick="banU(${i})">${US[k].banned?"Разблокировать":"Заблокировать"}</button>`]).filter(Boolean));}
+ if(atab==="ann"){const A=LS("le_ann",[]);b=`<textarea id="anT" rows="3" style="${IS}" placeholder="Текст объявления для всех"></textarea><p><button class="primary" onclick="anPost()">Отправить всем</button></p>`+tb(["Дата","Текст",""],A.map((a,i)=>[esc(a.d),esc(a.text),`<button class="secondary" onclick="anDel(${i})">✖</button>`]));}
+ if(atab==="tests"){const cq=LS("le_cq",[]);b=`<div class="card"><h3>Добавить вопрос</h3><input id="cqq" style="${IS}" placeholder="Вопрос">${[1,2,3,4].map(i=>`<input id="cqo${i}" style="${IS}" placeholder="Вариант ${i}">`).join("")}<select id="cqa" style="${IS}">${[1,2,3,4].map(i=>`<option value="${i-1}">Верный: вариант ${i}</option>`).join("")}</select><button class="primary" onclick="cqAdd()">Добавить</button></div><p class="muted">Эти вопросы попадают в Millionaire Quiz и Speed Challenge.</p>`+tb(["Вопрос","Верный ответ",""],cq.map((x,i)=>[esc(x.q),esc(x.o[x.a]),`<button class="secondary" onclick="cqDel(${i})">✖</button>`]));}
+ if(atab==="games"){const off=LS("le_gameoff",{});b=tb(["Игра","Статус",""],ALL_GAMES.map(g=>[g.icon+" "+g.title,off[g.id]?"выключена":"включена",`<button class="secondary" onclick="gmT('${g.id}')">${off[g.id]?"Включить":"Выключить"}</button>`]));}
+ if(atab==="tasks"){const T=LS("le_tasks",[]);b=`<div class="card"><h3>Новое задание</h3><input id="tkT" style="${IS}" placeholder="Что нужно сделать"><input id="tkD" type="date" style="${IS}"><button class="primary" onclick="tkAdd()">Выдать всем</button></div>`+tb(["Срок","Задание",""],T.map((a,i)=>[esc(a.due||"—"),esc(a.text),`<button class="secondary" onclick="tkDel(${i})">✖</button>`]))+"<h2>Прогресс учеников</h2>"+prog();}
+ $c().innerHTML=`<h1>👨‍💻 ADMIN</h1><p class="muted">Данные хранятся в браузере этого устройства.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${tabs.map(x=>`<button class="${x[0]===atab?"primary":"secondary"}" onclick="admP('${x[0]}')">${x[1]}</button>`).join("")}<button class="secondary" onclick="adm=0;showPage('home')">Выйти</button></div>${b}`;}
+function banU(k){const us=getUsers(),key=Object.keys(us)[k];us[key].banned=!us[key].banned;saveUsers(us);admP();}
+function anPost(){const t=document.getElementById("anT").value.trim();if(!t)return;const A=LS("le_ann",[]);A.push({id:Date.now(),text:t,d:new Date().toLocaleString()});SV("le_ann",A);admP();}
+function anDel(i){const A=LS("le_ann",[]);A.splice(i,1);SV("le_ann",A);admP();}
+function tkAdd(){const t=document.getElementById("tkT").value.trim();if(!t)return;const T=LS("le_tasks",[]);T.push({id:Date.now(),text:t,due:document.getElementById("tkD").value});SV("le_tasks",T);admP();}
+function tkDel(i){const T=LS("le_tasks",[]);T.splice(i,1);SV("le_tasks",T);admP();}
+function cqAdd(){const q=document.getElementById("cqq").value.trim(),o=[1,2,3,4].map(i=>document.getElementById("cqo"+i).value.trim());if(!q||o.some(x=>!x))return toast("Заполните вопрос и все 4 варианта");const c=LS("le_cq",[]);c.push({q,o,a:+document.getElementById("cqa").value});SV("le_cq",c);admP();}
+function cqDel(i){const c=LS("le_cq",[]);c.splice(i,1);SV("le_cq",c);admP();}
+function gmT(g){const o=LS("le_gameoff",{});o[g]=!o[g];SV("le_gameoff",o);admP();}
+
+// ===== Запуск =====
+document.body.insertAdjacentHTML("beforeend",'<button class="primary" id="helperBtn" onclick="toggleHelper()">💡 Помощник</button>');
+if("speechSynthesis" in window){try{speechSynthesis.getVoices();}catch(e){}}
+(function restoreSession(){
+  try{
+    const email=safeGet("le_session");
+    if(email&&getUsers()[email]){currentUser=email;openApp(false);}
+  }catch(err){
+    console.warn("Ошибка восстановления сессии:",err);
+    safeDel("le_session");
+    currentUser=null;
+  }
+})();
+</script>
+</body>
+</html>
+
+
+
+
